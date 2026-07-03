@@ -1,0 +1,3688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Roadmap — HTML · CSS · JS · React · Laravel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+  :root {
+    --bg:       #080810;
+    --surface:  #0e0e1a;
+    --card:     #13131f;
+    --border:   #1e1e32;
+    --border2:  #2a2a45;
+    --text:     #d4d4e8;
+    --muted:    #5a5a7a;
+    --white:    #f0f0ff;
+
+    --cyan:     #00d9ff;
+    --purple:   #9b5de5;
+    --yellow:   #ffd166;
+    --green:    #06d6a0;
+    --orange:   #f77f00;
+    --pink:     #f72585;
+    --teal:     #4cc9f0;
+    --red:      #e63946;
+    --violet:   #7209b7;
+    --blue:     #4361ee;
+    --indigo:   #3a0ca3;
+    --magenta:  #b5179e;
+
+    --sidebar-w: 260px;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* ── Scrollbar ─────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ══════════════════════════════════════════
+     SIDEBAR
+  ══════════════════════════════════════════ */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo .logo-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .sidebar-logo .logo-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: var(--font-mono);
+  }
+
+  .nav-section {
+    padding: 12px 0 4px;
+  }
+  .nav-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 20px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+  .nav-item:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+  .nav-item.active { color: var(--white); border-left-color: var(--cyan); background: rgba(0,217,255,0.06); }
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    background: var(--border);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .sidebar-progress {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .progress-label { font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ══════════════════════════════════════════
+     MAIN CONTENT
+  ══════════════════════════════════════════ */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 960px;
+    min-width: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ─────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,217,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(155,93,229,0.07) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--cyan);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-title span { color: var(--cyan); }
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 700;
+    color: var(--purple);
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 100%;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .hero-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 40px;
+    max-width: 100%;
+  }
+  .stack-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+    font-weight: 600;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: 11px; color: var(--muted); }
+
+  /* ── Section ─────────────────────────── */
+  .section {
+    padding: 72px 60px;
+    border-top: 1px solid var(--border);
+    overflow-x: hidden;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  /* ── Stage Header ────────────────────── */
+  .stage-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .stage-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+  }
+  .stage-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.15;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .stage-info { flex: 1; }
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stage-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .stage-desc { font-size: 12px; color: var(--muted); }
+
+  /* ── Cards Grid ──────────────────────── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .topic-card {
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic-card:hover { border-color: var(--border2); color: var(--white); }
+  a.topic-card {
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+  }
+  a.topic-card::after {
+    content: '↗';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 9px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    color: inherit;
+  }
+  a.topic-card:hover::after {
+    opacity: 0.6;
+  }
+  a.topic-card:hover {
+    border-color: var(--border2);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .topic-dot { width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── Two Col ─────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .col-panel {
+    background: var(--card);
+    padding: 20px;
+  }
+  .col-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .col-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .col-item::before {
+    content: '›';
+    font-size: 14px;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  /* ── Table ───────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 28px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .data-table thead th {
+    background: var(--card);
+    padding: 10px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+  }
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+  .data-table tbody td {
+    padding: 9px 14px;
+    font-size: 12px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .data-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+  .data-table tbody tr:nth-child(even):hover { background: rgba(255,255,255,0.03); }
+  td.mono, th.mono { font-family: var(--font-mono); font-size: 11px; }
+
+  /* ── Sub heading ─────────────────────── */
+  .sub-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    scroll-margin-top: 32px;
+  }
+  .sub-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  /* ── Note ────────────────────────────── */
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(255,209,102,0.07);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: var(--yellow);
+    line-height: 1.6;
+    margin: 16px 0;
+  }
+
+  /* ── Bullet list ─────────────────────── */
+  .bullet-list { list-style: none; margin-bottom: 20px; }
+  .bullet-list li {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .bullet-list li::before {
+    content: '▸';
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Order table ─────────────────────── */
+  .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .order-table tbody tr {
+    display: grid;
+    grid-template-columns: 44px 1fr 2fr;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  .order-table tbody tr:last-child { border-bottom: none; }
+  .order-table tbody tr:hover { background: rgba(255,255,255,0.025); }
+  .order-link {
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.15s;
+  }
+  .order-link:hover { opacity: 0.8; text-decoration: underline; }
+  .order-table tbody tr td:last-child::after {
+    content: ' ›';
+    opacity: 0;
+    transition: opacity 0.15s;
+    color: var(--muted);
+  }
+  .order-table tbody tr:hover td:last-child::after { opacity: 1; }
+  .order-num {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    padding: 12px 8px;
+  }
+  .order-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    padding: 12px 8px;
+  }
+  .order-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 12px 14px 12px 0;
+  }
+
+  /* ── Projects grid ───────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+  .project-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.2;
+  }
+  .project-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .project-stack {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .project-desc { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ── Skills extra grid ───────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    transition: all 0.15s;
+  }
+  .skill-card:hover { border-color: var(--border2); }
+  .skill-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .skill-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* ── Git grid ────────────────────────── */
+  .git-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .git-row {
+    display: flex;
+    gap: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .git-cmd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--green);
+    padding: 8px 12px;
+    background: rgba(6,214,160,0.05);
+    border-right: 1px solid var(--border);
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .git-desc {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 8px 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* ── Status codes ────────────────────── */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .status-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .status-code {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .status-title { font-size: 11px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+  .status-desc { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+  /* ── Footer ──────────────────────────── */
+  .footer {
+    padding: 60px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .footer-quote {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    max-width: 100%;
+    margin: 0 auto 12px;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+  }
+  .footer-sub { font-size: 12px; color: var(--muted); }
+
+  /* ── Checklist ───────────────────────── */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 11.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .check-icon { flex-shrink: 0; margin-top: 1px; font-size: 12px; }
+
+  /* ── SOLID table ─────────────────────── */
+  .principle-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .principle-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .principle-abbr {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .principle-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .principle-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* ── Responsive ──────────────────────── */
+
+  /* ── Hamburger button ────────────────────────── */
+  #hamburger {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 14px;
+    z-index: 300;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  #hamburger span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* sidebar overlay on mobile */
+  #sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 99;
+    backdrop-filter: blur(2px);
+  }
+  #sidebar-overlay.visible { display: block; }
+
+  /* ── Tablet ────────────────────────────────────── */
+  @media (max-width: 900px) {
+    #main { max-width: 100vw; overflow-x: hidden; }
+    :root { --sidebar-w: 280px; }
+
+    #hamburger { display: flex; }
+
+    #sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+      z-index: 200;
+    }
+    #sidebar.open { transform: translateX(0); }
+
+    #main { margin-left: 0; }
+
+    .hero  { padding: 60px 24px 40px; }
+    .section { padding: 48px 20px; }
+
+    .projects-grid  { grid-template-columns: 1fr 1fr; }
+    .skills-grid    { grid-template-columns: 1fr 1fr; }
+    .two-col        { grid-template-columns: 1fr; }
+    .git-grid       { grid-template-columns: 1fr; }
+    .checklist      { grid-template-columns: 1fr; }
+    .principle-cards{ grid-template-columns: 1fr 1fr; }
+    .status-grid    { grid-template-columns: 1fr 1fr; }
+
+    .hero-title  { font-size: 40px; letter-spacing: -1.5px; }
+    .hero-subtitle { font-size: 22px; }
+
+    /* Tables — horizontal scroll */
+    .data-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .order-table tbody tr {
+      grid-template-columns: 40px 1fr;
+    }
+    .order-desc { display: none; }
+
+    #lang-toggle {
+      top: 10px;
+      right: 58px;
+      bottom: auto;
+    }
+  }
+
+  /* ── Mobile ────────────────────────────────────── */
+  @media (max-width: 600px) {
+    * { max-width: 100%; }
+    pre, code { max-width: 100%; }
+    .hero  { padding: 56px 16px 32px; min-height: auto; }
+    .section { padding: 36px 16px; }
+
+    .hero-title    { font-size: 32px; letter-spacing: -1px; }
+    .hero-subtitle { font-size: 18px; }
+    .hero-desc     { font-size: 13px; }
+    .stat-num      { font-size: 26px; }
+
+    .hero-stack { gap: 6px; }
+    .stack-pill { font-size: 10px; padding: 4px 10px; }
+
+    .hero-stats { gap: 20px; flex-wrap: wrap; }
+
+    .projects-grid  { grid-template-columns: 1fr; }
+    .skills-grid    { grid-template-columns: 1fr; }
+    .topics-grid    { grid-template-columns: 1fr 1fr; }
+    .principle-cards{ grid-template-columns: 1fr; }
+    .status-grid    { grid-template-columns: 1fr; }
+
+    .section-title  { font-size: 22px; }
+    .stage-name     { font-size: 18px; }
+    .stage-num      { font-size: 36px; }
+    .stage-header   { padding: 16px 18px; gap: 14px; }
+
+    .data-table thead th { font-size: 9px; padding: 7px 10px; }
+    .data-table tbody td { font-size: 11px; padding: 7px 10px; }
+
+    .git-grid { grid-template-columns: 1fr; }
+    .git-row  { flex-direction: column; }
+    .git-cmd  { font-size: 10px; white-space: nowrap; overflow-x: auto; }
+
+    .code-body { font-size: 11px; padding: 12px; }
+
+    .two-col { gap: 1px; }
+    .col-panel { padding: 14px; }
+
+    .checklist { grid-template-columns: 1fr; }
+
+    .nav-badge { display: none; }
+
+    #lang-toggle {
+      top: 10px;
+      right: 58px;
+      bottom: auto;
+    }
+  }
+
+  /* ── Very small screens ─────────────────────── */
+  @media (max-width: 380px) {
+    .topics-grid { grid-template-columns: 1fr; }
+    .hero-title  { font-size: 28px; }
+  }
+
+  /* ── Scroll animations ───────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Language Toggle ─────────────────────── */
+  #lang-toggle {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 250;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: auto;
+    max-width: 120px;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .lang-btn {
+    flex: 0 0 auto;
+    width: 54px;
+    padding: 6px 0;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .lang-btn.active {
+    background: var(--cyan);
+    color: var(--bg);
+    border-radius: 20px;
+  }
+  .lang-btn:hover:not(.active) { color: var(--white); }
+
+  /* ── Code Block ──────────────────────────── */
+  .code-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+    font-family: var(--font-mono);
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .code-dots { display: flex; gap: 5px; }
+  .code-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border2);
+  }
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #febc2e; }
+  .code-dots span:nth-child(3) { background: #28c840; }
+  .code-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: auto;
+    letter-spacing: 0.5px;
+  }
+  .code-body {
+    margin: 0;
+    padding: 16px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--green);
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 2;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: block;
+  }
+
+  /* ── Output Block ────────────────────────── */
+  .output-block {
+    margin: 0 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .output-label {
+    padding: 6px 14px;
+    background: rgba(6,214,160,0.08);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    font-family: var(--font-mono);
+    letter-spacing: 1px;
+  }
+  .output-preview {
+    padding: 16px;
+    background: #111118;
+    overflow-x: auto;
+  }
+
+</style>
+</head>
+<body>
+  <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+  <button id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div id="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('id')" id="btn-id">🇮🇩 ID</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">🇬🇧 EN</button>
+  </div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">WebDev Roadmap</div>
+    <div class="logo-sub">HTML · CSS · JS · React · Laravel</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Mulai</div>
+    <a class="nav-item" href="#hero"><span class="nav-dot" style="background:var(--cyan)"></span>Overview</a>
+    <a class="nav-item" href="#urutan"><span class="nav-dot" style="background:var(--purple)"></span>Urutan Belajar</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Tahap 1 — Dasar Web</div>
+    <a class="nav-item" href="#html"><span class="nav-dot" style="background:var(--orange)"></span>HTML <span class="nav-badge">Wajib</span></a>
+    <a class="nav-item" href="#css"><span class="nav-dot" style="background:var(--purple)"></span>CSS <span class="nav-badge">Wajib</span></a>
+    <a class="nav-item" href="#javascript"><span class="nav-dot" style="background:var(--yellow)"></span>JavaScript <span class="nav-badge">Wajib</span></a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Lanjutan</div>
+    <a class="nav-item" href="#react"><span class="nav-dot" style="background:var(--cyan)"></span>Tahap 2 — React</a>
+    <a class="nav-item" href="#laravel"><span class="nav-dot" style="background:var(--orange)"></span>Tahap 3 — Laravel</a>
+    <a class="nav-item" href="#database"><span class="nav-dot" style="background:var(--teal)"></span>Tahap 4 — Database</a>
+    <a class="nav-item" href="#restapi"><span class="nav-dot" style="background:var(--pink)"></span>Tahap 5 — REST API</a>
+    <a class="nav-item" href="#git"><span class="nav-dot" style="background:var(--green)"></span>Tahap 6 — Git</a>
+    <a class="nav-item" href="#deployment"><span class="nav-dot" style="background:var(--red)"></span>Tahap 7 — Deployment</a>
+    <a class="nav-item" href="#cleancode"><span class="nav-dot" style="background:var(--violet)"></span>Tahap 8 — Clean Code</a>
+    <a class="nav-item" href="#testing"><span class="nav-dot" style="background:var(--indigo)"></span>Tahap 9 — Testing</a>
+    <a class="nav-item" href="#security"><span class="nav-dot" style="background:var(--magenta)"></span>Tahap 10 — Security</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Proyek & Skill</div>
+    <a class="nav-item" href="#proyek"><span class="nav-dot" style="background:var(--yellow)"></span>12 Proyek Bertahap</a>
+    <a class="nav-item" href="#skills"><span class="nav-dot" style="background:var(--cyan)"></span>Skill Tambahan</a>
+  </div>
+
+  <div class="sidebar-progress">
+    <div class="progress-label">Reading progress</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-eyebrow">Panduan Lengkap Web Development</div>
+    <h1 class="hero-title">Belajar <span>Web Dev</span></h1>
+    <div class="hero-subtitle">dari Nol ke Full-Stack</div>
+    <p class="hero-desc">Roadmap bertahap mulai dari HTML, CSS, JavaScript, React hingga Laravel. Dirancang agar setiap tahap mempersiapkan kamu untuk tahap berikutnya.</p>
+    <div class="hero-stack">
+      <span class="stack-pill" style="color:var(--orange);border-color:rgba(247,127,0,0.3);background:rgba(247,127,0,0.07)">HTML5</span>
+      <span class="stack-pill" style="color:var(--purple);border-color:rgba(155,93,229,0.3);background:rgba(155,93,229,0.07)">CSS3</span>
+      <span class="stack-pill" style="color:var(--yellow);border-color:rgba(255,209,102,0.3);background:rgba(255,209,102,0.07)">JavaScript</span>
+      <span class="stack-pill" style="color:var(--cyan);border-color:rgba(0,217,255,0.3);background:rgba(0,217,255,0.07)">React</span>
+      <span class="stack-pill" style="color:var(--orange);border-color:rgba(247,127,0,0.3);background:rgba(247,127,0,0.07)">Laravel</span>
+      <span class="stack-pill" style="color:var(--teal);border-color:rgba(76,201,240,0.3);background:rgba(76,201,240,0.07)">PostgreSQL</span>
+      <span class="stack-pill" style="color:var(--green);border-color:rgba(6,214,160,0.3);background:rgba(6,214,160,0.07)">REST API</span>
+      <span class="stack-pill" style="color:var(--pink);border-color:rgba(247,37,133,0.3);background:rgba(247,37,133,0.07)">Docker</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Tahap Belajar</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">Proyek Bertahap</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Urutan Belajar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── URUTAN BELAJAR ───────────────────────── -->
+  <section class="section" id="urutan">
+    <div class="section-eyebrow" style="color:var(--purple)">Mulai dari sini
+      <span style="flex:1;max-width:40px;height:1px;background:var(--purple);display:inline-block"></span>
+    </div>
+    <h2 class="section-title">Urutan Belajar yang Disarankan</h2>
+    <p class="section-sub">Ikuti urutan ini agar fondasi kamu kuat sebelum lanjut ke materi berikutnya.</p>
+
+    <table class="order-table reveal">
+      <tbody>
+        <tr onclick="location.href='#html'" style="cursor:pointer"><td class="order-num" style="color:var(--orange)">01</td><td class="order-title"><a href="#html" class="order-link" style="color:var(--orange)">HTML</a></td><td class="order-desc">Struktur & semantic — fondasi segalanya</td></tr>
+        <tr onclick="location.href='#css'" style="cursor:pointer"><td class="order-num" style="color:var(--purple)">02</td><td class="order-title"><a href="#css" class="order-link" style="color:var(--purple)">CSS</a></td><td class="order-desc">Styling & tampilan visual</td></tr>
+        <tr onclick="location.href='#sh-responsive'" style="cursor:pointer"><td class="order-num" style="color:var(--teal)">03</td><td class="order-title"><a href="#sh-responsive" class="order-link" style="color:var(--teal)">Responsive Design</a></td><td class="order-desc">Mobile-first, media queries, Flexbox & Grid</td></tr>
+        <tr onclick="location.href='#javascript'" style="cursor:pointer"><td class="order-num" style="color:var(--yellow)">04</td><td class="order-title"><a href="#javascript" class="order-link" style="color:var(--yellow)">JavaScript</a></td><td class="order-desc">Hingga benar-benar paham — DOM, Async, Fetch, Module</td></tr>
+        <tr onclick="location.href='#git'" style="cursor:pointer"><td class="order-num" style="color:var(--green)">05</td><td class="order-title"><a href="#git" class="order-link" style="color:var(--green)">Git</a></td><td class="order-desc">Version control — wajib sebelum kerja tim</td></tr>
+        <tr onclick="location.href='#react'" style="cursor:pointer"><td class="order-num" style="color:var(--cyan)">06</td><td class="order-title"><a href="#react" class="order-link" style="color:var(--cyan)">React</a></td><td class="order-desc">UI library modern berbasis komponen</td></tr>
+        <tr onclick="location.href='#database'" style="cursor:pointer"><td class="order-num" style="color:var(--teal)">07</td><td class="order-title"><a href="#database" class="order-link" style="color:var(--teal)">SQL (PostgreSQL/MySQL)</a></td><td class="order-desc">Query, JOIN, indexing, relasi antar tabel</td></tr>
+        <tr onclick="location.href='#laravel'" style="cursor:pointer"><td class="order-num" style="color:var(--orange)">08</td><td class="order-title"><a href="#laravel" class="order-link" style="color:var(--orange)">Laravel</a></td><td class="order-desc">Backend PHP framework yang elegan</td></tr>
+        <tr onclick="location.href='#restapi'" style="cursor:pointer"><td class="order-num" style="color:var(--pink)">09</td><td class="order-title"><a href="#restapi" class="order-link" style="color:var(--pink)">REST API</a></td><td class="order-desc">Integrasi frontend dan backend</td></tr>
+        <tr onclick="location.href='#sh-httpmethods'" style="cursor:pointer"><td class="order-num" style="color:var(--red)">10</td><td class="order-title"><a href="#sh-httpmethods" class="order-link" style="color:var(--red)">Authentication</a></td><td class="order-desc">JWT / Sanctum / Session — keamanan login</td></tr>
+        <tr onclick="location.href='#deployment'" style="cursor:pointer"><td class="order-num" style="color:var(--red)">11</td><td class="order-title"><a href="#deployment" class="order-link" style="color:var(--red)">Deployment</a></td><td class="order-desc">Vercel, VPS, Nginx, SSL, domain</td></tr>
+        <tr onclick="location.href='#testing'" style="cursor:pointer"><td class="order-num" style="color:var(--indigo)">12</td><td class="order-title"><a href="#testing" class="order-link" style="color:var(--indigo)">Testing</a></td><td class="order-desc">Unit, component, feature, API test</td></tr>
+        <tr onclick="location.href='#skills'" style="cursor:pointer"><td class="order-num" style="color:var(--violet)">13</td><td class="order-title"><a href="#skills" class="order-link" style="color:var(--violet)">Docker</a></td><td class="order-desc">Containerisasi — konsisten di semua environment</td></tr>
+        <tr onclick="location.href='#cleancode'" style="cursor:pointer"><td class="order-num" style="color:var(--violet)">14</td><td class="order-title"><a href="#cleancode" class="order-link" style="color:var(--violet)">Clean Architecture</a></td><td class="order-desc">SOLID, Repository Pattern, Service Layer</td></tr>
+        <tr onclick="location.href='#proyek'" style="cursor:pointer"><td class="order-num" style="color:var(--magenta)">15</td><td class="order-title"><a href="#proyek" class="order-link" style="color:var(--magenta)">Proyek Skala Besar</a></td><td class="order-desc">ERP, Marketplace, Booking System, Multi-tenant</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 1 — HTML
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="html">
+    <div class="section-eyebrow" style="color:var(--orange)">Tahap 1 · Dasar Web
+      <span style="flex:1;max-width:40px;height:1px;background:var(--orange);display:inline-block"></span>
+    </div>
+    <div class="stage-header reveal" style="border-color:rgba(247,127,0,0.3)">
+      <div style="--col:var(--orange)">
+        <div class="stage-header::before" style="background:var(--orange)"></div>
+      </div>
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),transparent)"></div>
+      <div class="stage-num" style="color:var(--orange)">01</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--orange)">Wajib · Fondasi</div>
+        <div class="stage-name">HTML</div>
+        <div class="stage-desc">HyperText Markup Language — struktur setiap halaman web</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" style="color:var(--orange)">Yang Harus Dikuasai</div>
+    <div class="topics-grid reveal">
+      <a class="topic-card" href="#sh-struktur"><span class="topic-dot" style="background:var(--orange)"></span>Struktur HTML5</a>
+      <a class="topic-card" href="#sh-semantic"><span class="topic-dot" style="background:var(--orange)"></span>Semantic HTML</a>
+      <a class="topic-card" href="#sh-form"><span class="topic-dot" style="background:var(--orange)"></span>Form & Input</a>
+      <a class="topic-card" href="#sh-table"><span class="topic-dot" style="background:var(--orange)"></span>Table</a>
+      <a class="topic-card" href="#sh-media"><span class="topic-dot" style="background:var(--orange)"></span>Audio & Video</a>
+      <a class="topic-card" href="#sh-aria"><span class="topic-dot" style="background:var(--orange)"></span>Accessibility (ARIA)</a>
+      <a class="topic-card" href="#sh-seo"><span class="topic-dot" style="background:var(--orange)"></span>SEO Dasar</a>
+      <a class="topic-card" href="#sh-seo"><span class="topic-dot" style="background:var(--orange)"></span>Meta Tags</a>
+      <a class="topic-card" href="#sh-linkNav"><span class="topic-dot" style="background:var(--orange)"></span>Link & Navigasi</a>
+      <a class="topic-card" href="#sh-embedded"><span class="topic-dot" style="background:var(--orange)"></span>Embedded Content</a>
+    </div>
+
+
+    <div class="sub-heading" id="sh-struktur" style="color:var(--orange)">
+      <span class="lang-id">Struktur HTML5</span>
+      <span class="lang-en" style="display:none">HTML5 Structure</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Bagian</th><th style="color:var(--orange)">Tag</th><th style="color:var(--orange)">Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">DOCTYPE</td><td class="mono" style="color:var(--green)">&lt;!DOCTYPE html&gt;</td><td style="color:var(--muted)">Wajib di baris pertama — deklarasi HTML5</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Root</td><td class="mono" style="color:var(--green)">&lt;html lang="id"&gt;</td><td style="color:var(--muted)">Atribut lang penting untuk aksesibilitas & SEO</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Head</td><td class="mono" style="color:var(--green)">&lt;head&gt;</td><td style="color:var(--muted)">Meta info, title, CSS link — tidak terlihat di browser</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Charset</td><td class="mono" style="color:var(--green)">&lt;meta charset="UTF-8"&gt;</td><td style="color:var(--muted)">Wajib — support karakter internasional & emoji</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Viewport</td><td class="mono" style="color:var(--green)">&lt;meta name="viewport" ...&gt;</td><td style="color:var(--muted)">Wajib untuk responsive di mobile</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Title</td><td class="mono" style="color:var(--green)">&lt;title&gt;</td><td style="color:var(--muted)">Teks yang tampil di tab browser & hasil Google</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Body</td><td class="mono" style="color:var(--green)">&lt;body&gt;</td><td style="color:var(--muted)">Semua konten yang tampil di halaman</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Script</td><td class="mono" style="color:var(--green)">&lt;script src="app.js"&gt;</td><td style="color:var(--muted)">Letakkan sebelum &lt;/body&gt; agar tidak blokir rendering</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Selalu mulai dengan DOCTYPE. Atribut lang penting untuk SEO dan screen reader.</span>
+      <span class="lang-en" style="display:none">💡 Always start with DOCTYPE. The lang attribute matters for SEO and screen readers.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Halaman Pertamaku&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Halo Dunia!&lt;/h1&gt;
+  &lt;p&gt;Ini paragraf pertamaku.&lt;/p&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      <pre class="code-body lang-en" style="display:none">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello World!&lt;/h1&gt;
+  &lt;p&gt;This is my first paragraph.&lt;/p&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#fff;color:#111;padding:16px;border-radius:6px;font-family:sans-serif"><h1 style="margin:0 0 8px;font-size:20px">Halo Dunia!</h1><p style="margin:0;font-size:14px">Ini paragraf pertamaku.</p></div></div>
+    </div>
+    <div class="sub-heading" id="sh-form" style="color:var(--orange)">
+      <span class="lang-id">Form &amp; Input</span>
+      <span class="lang-en" style="display:none">Form &amp; Input</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Input Type</th><th style="color:var(--orange)">Fungsi</th><th style="color:var(--orange)">Contoh Penggunaan</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">text</td><td>Teks biasa satu baris</td><td style="color:var(--muted)">Nama, username</td></tr>
+        <tr><td class="mono" style="color:var(--green)">email</td><td>Validasi format email otomatis</td><td style="color:var(--muted)">Form login, registrasi</td></tr>
+        <tr><td class="mono" style="color:var(--green)">password</td><td>Input tersembunyi (masking)</td><td style="color:var(--muted)">Password, PIN</td></tr>
+        <tr><td class="mono" style="color:var(--green)">number</td><td>Angka saja, bisa set min/max</td><td style="color:var(--muted)">Umur, kuantitas</td></tr>
+        <tr><td class="mono" style="color:var(--green)">tel</td><td>Nomor telepon (keyboard angka di mobile)</td><td style="color:var(--muted)">Nomor HP</td></tr>
+        <tr><td class="mono" style="color:var(--green)">date</td><td>Date picker native browser</td><td style="color:var(--muted)">Tanggal lahir, jadwal</td></tr>
+        <tr><td class="mono" style="color:var(--green)">checkbox</td><td>Pilihan banyak (multi-select)</td><td style="color:var(--muted)">Setuju syarat, pilih kategori</td></tr>
+        <tr><td class="mono" style="color:var(--green)">radio</td><td>Pilihan satu dari banyak</td><td style="color:var(--muted)">Jenis kelamin, metode bayar</td></tr>
+        <tr><td class="mono" style="color:var(--green)">file</td><td>Upload file</td><td style="color:var(--muted)">Foto profil, dokumen</td></tr>
+        <tr><td class="mono" style="color:var(--green)">hidden</td><td>Nilai tersembunyi, ikut dikirim</td><td style="color:var(--muted)">CSRF token, ID referensi</td></tr>
+        <tr><td class="mono" style="color:var(--green)">search</td><td>Input pencarian (dengan tombol clear)</td><td style="color:var(--muted)">Search bar</td></tr>
+        <tr><td class="mono" style="color:var(--green)">range</td><td>Slider angka</td><td style="color:var(--muted)">Volume, rating</td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="note">
+      <span class="lang-id">💡 Gunakan atribut required, minlength, pattern untuk validasi HTML5 bawaan tanpa JS.</span>
+      <span class="lang-en" style="display:none">💡 Use required, minlength, pattern attributes for built-in HTML5 validation without JS.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">&lt;form action="/daftar" method="POST"&gt;
+  &lt;label for="nama"&gt;Nama Lengkap:&lt;/label&gt;
+  &lt;input type="text" id="nama" name="nama"
+         required minlength="3" placeholder="Masukkan nama"&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;label for="gender"&gt;Jenis Kelamin:&lt;/label&gt;
+  &lt;input type="radio" name="gender" value="L"&gt; Laki-laki
+  &lt;input type="radio" name="gender" value="P"&gt; Perempuan
+
+  &lt;label&gt;
+    &lt;input type="checkbox" name="setuju"&gt;
+    Saya setuju syarat dan ketentuan
+  &lt;/label&gt;
+
+  &lt;button type="submit"&gt;Daftar&lt;/button&gt;
+&lt;/form&gt;</pre>
+      <pre class="code-body lang-en" style="display:none">&lt;form action="/register" method="POST"&gt;
+  &lt;label for="name"&gt;Full Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"
+         required minlength="3" placeholder="Enter your name"&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;label for="gender"&gt;Gender:&lt;/label&gt;
+  &lt;input type="radio" name="gender" value="M"&gt; Male
+  &lt;input type="radio" name="gender" value="F"&gt; Female
+
+  &lt;label&gt;
+    &lt;input type="checkbox" name="agree"&gt;
+    I agree to the terms and conditions
+  &lt;/label&gt;
+
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#fff;color:#111;padding:14px;border-radius:6px;font-family:sans-serif;font-size:13px"><div style="margin-bottom:8px"><label style="display:block;font-weight:600;margin-bottom:3px">Nama Lengkap:</label><input type="text" placeholder="Masukkan nama" style="border:1px solid #ccc;padding:6px 10px;border-radius:4px;width:100%;font-size:13px"></div><div style="margin-bottom:8px"><label style="display:block;font-weight:600;margin-bottom:3px">Email:</label><input type="email" placeholder="email@example.com" style="border:1px solid #ccc;padding:6px 10px;border-radius:4px;width:100%;font-size:13px"></div><div style="margin-bottom:8px;display:flex;gap:12px"><label><input type="radio" name="g"> Laki-laki</label><label><input type="radio" name="g"> Perempuan</label></div><div style="margin-bottom:12px"><label><input type="checkbox"> Saya setuju syarat dan ketentuan</label></div><button style="background:#4361ee;color:#fff;border:none;padding:8px 20px;border-radius:4px;cursor:pointer">Daftar</button></div></div>
+    </div>
+    <div class="note">💡 Gunakan atribut <code style="font-family:monospace;color:var(--green)">required</code>, <code style="font-family:monospace;color:var(--green)">minlength</code>, <code style="font-family:monospace;color:var(--green)">maxlength</code>, <code style="font-family:monospace;color:var(--green)">pattern</code> untuk validasi bawaan HTML5 tanpa JavaScript.</div>
+
+    <div class="sub-heading" id="sh-table" style="color:var(--orange)">
+      <span class="lang-id">Table</span>
+      <span class="lang-en" style="display:none">HTML Table</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Tag</th><th style="color:var(--orange)">Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">&lt;table&gt;</td><td>Container utama tabel</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;thead&gt;</td><td>Baris header — dibungkus tr + th</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;tbody&gt;</td><td>Baris data utama</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;tfoot&gt;</td><td>Baris footer/total</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;tr&gt;</td><td>Table row — baris</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;th&gt;</td><td>Table header cell — tebal & centered by default</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;td&gt;</td><td>Table data cell</td></tr>
+        <tr><td class="mono" style="color:var(--green)">colspan="2"</td><td>Sel yang melebar ke kanan (gabung kolom)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">rowspan="3"</td><td>Sel yang melebar ke bawah (gabung baris)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;caption&gt;</td><td>Judul tabel — penting untuk aksesibilitas</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Gunakan tabel untuk data tabular — bukan untuk layout halaman.</span>
+      <span class="lang-en" style="display:none">💡 Use tables for tabular data — not for page layout.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">&lt;table&gt;
+  &lt;caption&gt;Data Siswa&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Nama&lt;/th&gt;
+      &lt;th&gt;Nilai&lt;/th&gt;
+      &lt;th&gt;Grade&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Andi&lt;/td&gt;
+      &lt;td&gt;95&lt;/td&gt;
+      &lt;td&gt;A&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Budi&lt;/td&gt;
+      &lt;td&gt;82&lt;/td&gt;
+      &lt;td&gt;B&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan="2"&gt;Rata-rata&lt;/td&gt;
+      &lt;td&gt;88.5&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+      <pre class="code-body lang-en" style="display:none">&lt;table&gt;
+  &lt;caption&gt;Student Data&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Score&lt;/th&gt;
+      &lt;th&gt;Grade&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Alice&lt;/td&gt;
+      &lt;td&gt;95&lt;/td&gt;
+      &lt;td&gt;A&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Bob&lt;/td&gt;
+      &lt;td&gt;82&lt;/td&gt;
+      &lt;td&gt;B&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan="2"&gt;Average&lt;/td&gt;
+      &lt;td&gt;88.5&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><table style="border-collapse:collapse;width:100%;font-family:sans-serif;font-size:13px;background:#fff;color:#111;border-radius:6px;overflow:hidden"><caption style="font-weight:700;padding:8px;background:#f5f5f5">Data Siswa</caption><thead><tr style="background:#1a1a2e;color:#fff"><th style="padding:8px 12px;text-align:left">Nama</th><th style="padding:8px 12px;text-align:left">Nilai</th><th style="padding:8px 12px;text-align:left">Grade</th></tr></thead><tbody><tr><td style="padding:7px 12px;border-bottom:1px solid #eee">Andi</td><td style="padding:7px 12px;border-bottom:1px solid #eee">95</td><td style="padding:7px 12px;border-bottom:1px solid #eee;color:green;font-weight:700">A</td></tr><tr style="background:#fafafa"><td style="padding:7px 12px;border-bottom:1px solid #eee">Budi</td><td style="padding:7px 12px;border-bottom:1px solid #eee">82</td><td style="padding:7px 12px;border-bottom:1px solid #eee;color:blue;font-weight:700">B</td></tr></tbody><tfoot><tr style="background:#f0f0f0;font-weight:600"><td style="padding:7px 12px" colspan="2">Rata-rata</td><td style="padding:7px 12px">88.5</td></tr></tfoot></table></div>
+    </div>
+    <div class="sub-heading" id="sh-media" style="color:var(--orange)">
+      <span class="lang-id">Audio &amp; Video</span>
+      <span class="lang-en" style="display:none">Audio &amp; Video</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Elemen</th><th style="color:var(--orange)">Atribut Penting</th><th style="color:var(--orange)">Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">&lt;video&gt;</td><td class="mono">src, controls, autoplay, loop, muted, poster</td><td style="color:var(--muted)">Video player built-in browser</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;audio&gt;</td><td class="mono">src, controls, autoplay, loop</td><td style="color:var(--muted)">Audio player built-in browser</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;source&gt;</td><td class="mono">src, type</td><td style="color:var(--muted)">Multi-format fallback: mp4, webm, ogg</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;track&gt;</td><td class="mono">kind="subtitles", src, srclang</td><td style="color:var(--muted)">Subtitle/caption untuk aksesibilitas</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;iframe&gt;</td><td class="mono">src, width, height, allowfullscreen</td><td style="color:var(--muted)">Embed YouTube, Maps, dll</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">💡 Selalu tambahkan <code style="font-family:monospace;color:var(--green)">muted</code> jika menggunakan <code style="font-family:monospace;color:var(--green)">autoplay</code> — browser modern memblokir autoplay dengan suara.</div>
+
+    <div class="sub-heading" id="sh-linkNav" style="color:var(--orange)">
+      <span class="lang-id">Link &amp; Navigasi</span>
+      <span class="lang-en" style="display:none">Links &amp; Navigation</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Atribut</th><th style="color:var(--orange)">Nilai</th><th style="color:var(--orange)">Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">href</td><td class="mono">"https://..." / "/page" / "#id"</td><td style="color:var(--muted)">URL tujuan — absolut, relatif, atau anchor</td></tr>
+        <tr><td class="mono" style="color:var(--green)">target="_blank"</td><td class="mono">"_blank"</td><td style="color:var(--muted)">Buka di tab baru</td></tr>
+        <tr><td class="mono" style="color:var(--green)">rel="noopener"</td><td class="mono">"noopener noreferrer"</td><td style="color:var(--muted)">Wajib saat target="_blank" — cegah tabnapping</td></tr>
+        <tr><td class="mono" style="color:var(--green)">rel="nofollow"</td><td class="mono">"nofollow"</td><td style="color:var(--muted)">Beritahu Google agar tidak ikuti link ini</td></tr>
+        <tr><td class="mono" style="color:var(--green)">download</td><td class="mono">download="nama-file.pdf"</td><td style="color:var(--muted)">Trigger download file langsung</td></tr>
+        <tr><td class="mono" style="color:var(--green)">mailto:</td><td class="mono">href="mailto:x@x.com"</td><td style="color:var(--muted)">Buka email client</td></tr>
+        <tr><td class="mono" style="color:var(--green)">tel:</td><td class="mono">href="tel:+6281234567"</td><td style="color:var(--muted)">Buka dial pad di mobile</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sub-heading" id="sh-embedded" style="color:var(--orange)">
+      <span class="lang-id">Embedded Content</span>
+      <span class="lang-en" style="display:none">Embedded Content</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Tag</th><th style="color:var(--orange)">Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">&lt;iframe&gt;</td><td>Embed halaman web lain (YouTube, Maps, Figma)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;embed&gt;</td><td>Embed konten plugin (PDF viewer)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;object&gt;</td><td>Embed resource eksternal dengan fallback content</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;picture&gt;</td><td>Gambar responsif dengan multiple source (WebP + fallback)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;canvas&gt;</td><td>Area gambar 2D via JavaScript (chart, game)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;svg&gt;</td><td>Gambar vektor scalable langsung di HTML</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;map&gt; + &lt;area&gt;</td><td>Image map — klik area tertentu di gambar</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sub-heading" id="sh-semantic" style="color:var(--orange)">
+      <span class="lang-id">Semantic HTML — Referensi Tag</span>
+      <span class="lang-en" style="display:none">Semantic HTML — Tag Reference</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead>
+        <tr>
+          <th class="mono" style="color:var(--orange)">Tag</th>
+          <th style="color:var(--orange)">Fungsi</th>
+          <th style="color:var(--orange)">Kapan Dipakai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">&lt;header&gt;</td><td>Header halaman atau section</td><td style="color:var(--muted)">Logo, navbar, judul utama</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;nav&gt;</td><td>Navigasi utama</td><td style="color:var(--muted)">Menu link antar halaman</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;main&gt;</td><td>Konten utama halaman</td><td style="color:var(--muted)">1x per halaman, isi terpenting</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;article&gt;</td><td>Konten mandiri yang bisa berdiri sendiri</td><td style="color:var(--muted)">Blog post, news, product card</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;section&gt;</td><td>Seksi bertema dalam halaman</td><td style="color:var(--muted)">Kelompok konten yang berkaitan</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;aside&gt;</td><td>Konten sampingan</td><td style="color:var(--muted)">Sidebar, widget, related post</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;footer&gt;</td><td>Footer halaman</td><td style="color:var(--muted)">Copyright, link sosial, kontak</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;figure&gt;</td><td>Gambar dengan caption</td><td style="color:var(--muted)">Ilustrasi, diagram, foto</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;time&gt;</td><td>Tanggal/waktu yang machine-readable</td><td style="color:var(--muted)">datetime="2024-01-15"</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;mark&gt;</td><td>Highlight teks relevan</td><td style="color:var(--muted)">Hasil pencarian, kata penting</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;details&gt; / &lt;summary&gt;</td><td>Accordion native browser</td><td style="color:var(--muted)">FAQ, info tersembunyi</td></tr>
+        <tr><td class="mono" style="color:var(--green)">&lt;address&gt;</td><td>Informasi kontak</td><td style="color:var(--muted)">Email, nomor telp, alamat</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Gunakan tag semantic, bukan div untuk segalanya.</span>
+      <span class="lang-en" style="display:none">💡 Use semantic tags, not divs for everything.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">&lt;!-- Good: Semantic --&gt;
+&lt;header&gt;
+  &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Judul&lt;/h1&gt;
+    &lt;p&gt;Isi artikel...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;© 2024&lt;/footer&gt;
+
+&lt;!-- Bad: div soup ❌ --&gt;
+&lt;div class="header"&gt;
+  &lt;div class="nav"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="content"&gt;
+  &lt;div class="article"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+      <pre class="code-body lang-en" style="display:none">&lt;!-- Good: Semantic HTML --&gt;
+&lt;header&gt;
+  &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;© 2024&lt;/footer&gt;
+
+&lt;!-- Bad: div soup ❌ --&gt;
+&lt;div class="header"&gt;
+  &lt;div class="nav"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="content"&gt;
+  &lt;div class="article"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#fff;color:#111;font-family:sans-serif;font-size:13px;border-radius:6px;overflow:hidden"><div style="background:#1a1a2e;color:#fff;padding:8px 16px;display:flex;gap:16px"><span style="color:#00d9ff;font-weight:700">Logo</span><nav style="display:flex;gap:12px;margin-left:auto"><a style="color:#aaa;text-decoration:none">Home</a><a style="color:#aaa;text-decoration:none">About</a></nav></div><main style="padding:12px 16px"><h2 style="margin:0 0 4px;font-size:14px">Judul Artikel</h2><p style="margin:4px 0;color:#666;font-size:12px">Isi artikel semantic HTML...</p></main><div style="background:#f5f5f5;padding:6px 16px;font-size:11px;color:#888">© 2024</div></div></div>
+    </div><div class="sub-heading" id="sh-aria" style="color:var(--orange)">
+      <span class="lang-id">Accessibility (ARIA)</span>
+      <span class="lang-en" style="display:none">Accessibility (ARIA)</span>
+    </div>
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--cyan)">ARIA Attributes</div>
+        <div class="col-item">aria-label — deskripsi untuk elemen tanpa teks</div>
+        <div class="col-item">aria-required — tandai field wajib pada form</div>
+        <div class="col-item">aria-hidden — sembunyikan elemen dekoratif dari screen reader</div>
+        <div class="col-item">role="alert" — pengumuman error secara live</div>
+        <div class="col-item">tabindex — atur urutan fokus keyboard</div>
+        <div class="col-item">aria-expanded — status dropdown/accordion</div>
+        <div class="col-item">aria-live — update konten dinamis</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--green)">Best Practices</div>
+        <div class="col-item">Kontras warna minimal 4.5:1 (WCAG AA)</div>
+        <div class="col-item">Navigasi keyboard tanpa mouse wajib bisa</div>
+        <div class="col-item">Focus visible selalu terlihat jelas</div>
+        <div class="col-item">Semua &lt;img&gt; punya atribut alt yang deskriptif</div>
+        <div class="col-item">Form &lt;label&gt; terhubung ke &lt;input&gt; via for/id</div>
+        <div class="col-item">Heading hierarchy: H1 → H2 → H3 berurutan</div>
+        <div class="col-item">Sediakan "Skip to content" link</div>
+      </div>
+    </div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Aksesibilitas bukan opsional — ini standar web modern.</span>
+      <span class="lang-en" style="display:none">💡 Accessibility is not optional — it is a modern web standard.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">&lt;!-- Tombol dengan aria-label --&gt;
+&lt;button aria-label="Tutup dialog"&gt;✕&lt;/button&gt;
+
+&lt;!-- Form aksesibel --&gt;
+&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email"
+       required
+       aria-required="true"
+       aria-describedby="email-hint"&gt;
+&lt;small id="email-hint"&gt;Gunakan email aktif&lt;/small&gt;
+
+&lt;!-- Alert live region --&gt;
+&lt;div role="alert" aria-live="polite"&gt;
+  Pesan berhasil dikirim!
+&lt;/div&gt;
+
+&lt;!-- Navigasi dengan landmark --&gt;
+&lt;nav aria-label="Navigasi utama"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+      <pre class="code-body lang-en" style="display:none">&lt;!-- Button with aria-label --&gt;
+&lt;button aria-label="Close dialog"&gt;✕&lt;/button&gt;
+
+&lt;!-- Accessible form --&gt;
+&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email"
+       required
+       aria-required="true"
+       aria-describedby="email-hint"&gt;
+&lt;small id="email-hint"&gt;Use an active email address&lt;/small&gt;
+
+&lt;!-- Alert live region --&gt;
+&lt;div role="alert" aria-live="polite"&gt;
+  Message sent successfully!
+&lt;/div&gt;
+
+&lt;!-- Navigation landmark --&gt;
+&lt;nav aria-label="Main navigation"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#fff;color:#111;font-family:sans-serif;font-size:13px;padding:14px;border-radius:6px"><div style="margin-bottom:10px"><label style="display:block;font-weight:600;margin-bottom:3px" for="demo-email">Email:</label><input id="demo-email" type="email" placeholder="email@contoh.com" aria-required="true" style="border:1px solid #ccc;padding:6px 10px;border-radius:4px;width:200px;font-size:13px"><small style="display:block;color:#888;font-size:11px;margin-top:3px">Gunakan email aktif</small></div><div style="background:#d1fae5;color:#065f46;padding:8px 12px;border-radius:6px;font-size:12px" role="alert">✓ Pesan berhasil dikirim!</div></div></div>
+    </div><div class="sub-heading" id="sh-seo" style="color:var(--orange)">
+      <span class="lang-id">SEO Dasar di HTML</span>
+      <span class="lang-en" style="display:none">HTML SEO Basics</span>
+    </div>
+    <ul class="bullet-list reveal">
+      <li style="color:var(--text)">&lt;title&gt; unik & deskriptif per halaman (50–60 karakter)</li>
+      <li>&lt;meta name="description"&gt; ringkas dan menarik (150–160 karakter)</li>
+      <li>Gunakan 1 H1 per halaman, lalu H2, H3 secara hierarkis</li>
+      <li>URL slug bersih: /artikel/belajar-html bukan /p?id=123</li>
+      <li>Open Graph tags untuk tampilan share di social media</li>
+      <li>Canonical URL untuk cegah duplicate content</li>
+      <li>Structured data (Schema.org) untuk rich snippets di Google</li>
+    </ul>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Title 50-60 karakter, description 150-160 karakter untuk optimal.</span>
+      <span class="lang-en" style="display:none">💡 Title 50-60 chars, description 150-160 chars for optimal display.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">&lt;!-- Meta tags SEO wajib --&gt;
+&lt;head&gt;
+  &lt;title&gt;Belajar HTML — Tutorial Lengkap 2024&lt;/title&gt;
+  &lt;meta name="description"
+        content="Panduan belajar HTML dari dasar hingga mahir.
+                 Cocok untuk pemula. Contoh kode lengkap."&gt;
+
+  &lt;!-- Open Graph (social media preview) --&gt;
+  &lt;meta property="og:title" content="Belajar HTML"&gt;
+  &lt;meta property="og:description" content="Panduan lengkap HTML"&gt;
+  &lt;meta property="og:image" content="/thumbnail.jpg"&gt;
+  &lt;meta property="og:url" content="https://situs.com/belajar-html"&gt;
+
+  &lt;!-- Canonical --&gt;
+  &lt;link rel="canonical" href="https://situs.com/belajar-html"&gt;
+
+  &lt;!-- Schema.org (rich snippet) --&gt;
+  &lt;script type="application/ld+json"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Belajar HTML",
+    "author": { "@type": "Person", "name": "Penulis" }
+  }
+  &lt;/script&gt;
+&lt;/head&gt;</pre>
+      <pre class="code-body lang-en" style="display:none">&lt;!-- Required SEO meta tags --&gt;
+&lt;head&gt;
+  &lt;title&gt;Learn HTML — Complete Tutorial 2024&lt;/title&gt;
+  &lt;meta name="description"
+        content="Complete HTML guide from beginner to advanced.
+                 Perfect for beginners. Full code examples."&gt;
+
+  &lt;!-- Open Graph (social media preview) --&gt;
+  &lt;meta property="og:title" content="Learn HTML"&gt;
+  &lt;meta property="og:description" content="Complete HTML guide"&gt;
+  &lt;meta property="og:image" content="/thumbnail.jpg"&gt;
+  &lt;meta property="og:url" content="https://site.com/learn-html"&gt;
+
+  &lt;!-- Canonical --&gt;
+  &lt;link rel="canonical" href="https://site.com/learn-html"&gt;
+
+  &lt;!-- Schema.org (rich snippet) --&gt;
+  &lt;script type="application/ld+json"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Learn HTML",
+    "author": { "@type": "Person", "name": "Author" }
+  }
+  &lt;/script&gt;
+&lt;/head&gt;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;font-family:sans-serif;font-size:12px;color:#333"><div style="color:#1a0dab;font-size:14px;margin-bottom:2px;font-weight:500">Belajar HTML — Tutorial Lengkap 2024</div><div style="color:#006621;font-size:11px;margin-bottom:4px">situs.com › belajar-html</div><div style="color:#545454;font-size:12px">Panduan belajar HTML dari dasar hingga mahir. Cocok untuk pemula. Contoh kode lengkap.</div></div><p style="font-size:11px;color:#5a5a7a;margin-top:6px;font-family:sans-serif">↑ Simulasi tampilan di Google Search</p></div>
+    </div><div class="sub-heading" style="color:var(--orange)">🎯 Latihan</div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th>#</th><th style="color:var(--orange)">Proyek</th><th style="color:var(--orange)">Fokus Latihan</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--orange);font-weight:700">1</td><td>Landing Page Produk</td><td style="color:var(--muted)">Semantic HTML, header/hero/footer, img, link</td></tr>
+        <tr><td style="color:var(--orange);font-weight:700">2</td><td>Halaman Profil</td><td style="color:var(--muted)">Bio, gambar, tabel skill, link sosial</td></tr>
+        <tr><td style="color:var(--orange);font-weight:700">3</td><td>Form Registrasi</td><td style="color:var(--muted)">Input types, validasi HTML5, label, fieldset, ARIA</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 1 — CSS
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="css">
+    <div class="section-eyebrow" style="color:var(--purple)">Tahap 1 · Dasar Web</div>
+    <div class="stage-header reveal" style="border-color:rgba(155,93,229,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),transparent)"></div>
+      <div class="stage-num" style="color:var(--purple)">01</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--purple)">Wajib · Visual</div>
+        <div class="stage-name">CSS</div>
+        <div class="stage-desc">Cascading Style Sheets — tampilan, layout, dan animasi</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" style="color:var(--purple)">Yang Harus Dikuasai</div>
+    <div class="topics-grid reveal">
+      <a class="topic-card" href="#sh-selector"><span class="topic-dot" style="background:var(--purple)"></span>Selector & Specificity</a>
+      <a class="topic-card" href="#sh-selector"><span class="topic-dot" style="background:var(--purple)"></span>Box Model</a>
+      <a class="topic-card" href="#sh-position"><span class="topic-dot" style="background:var(--purple)"></span>Position</a>
+      <a class="topic-card" href="#sh-display"><span class="topic-dot" style="background:var(--purple)"></span>Display</a>
+      <a class="topic-card" href="#sh-flexbox"><span class="topic-dot" style="background:var(--purple)"></span>Flexbox</a>
+      <a class="topic-card" href="#sh-flexbox"><span class="topic-dot" style="background:var(--purple)"></span>CSS Grid</a>
+      <a class="topic-card" href="#sh-responsive"><span class="topic-dot" style="background:var(--purple)"></span>Responsive Design</a>
+      <a class="topic-card" href="#sh-responsive"><span class="topic-dot" style="background:var(--purple)"></span>Media Query</a>
+      <a class="topic-card" href="#sh-animation"><span class="topic-dot" style="background:var(--purple)"></span>Animation</a>
+      <a class="topic-card" href="#sh-animation"><span class="topic-dot" style="background:var(--purple)"></span>Transition</a>
+      <a class="topic-card" href="#sh-cssvariables"><span class="topic-dot" style="background:var(--purple)"></span>CSS Variables</a>
+      <a class="topic-card" href="#sh-responsive"><span class="topic-dot" style="background:var(--purple)"></span>Mobile First Design</a>
+      <a class="topic-card" href="#sh-bem"><span class="topic-dot" style="background:var(--purple)"></span>BEM Methodology</a>
+    </div>
+
+
+    <div class="sub-heading" id="sh-position" style="color:var(--purple)">
+      <span class="lang-id">Position</span>
+      <span class="lang-en" style="display:none">CSS Position</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--purple)">Nilai</th><th style="color:var(--purple)">Perilaku</th><th style="color:var(--purple)">Kapan Pakai</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">static</td><td>Default — ikut flow dokumen normal</td><td style="color:var(--muted)">Semua elemen by default</td></tr>
+        <tr><td class="mono" style="color:var(--green)">relative</td><td>Masih di flow, bisa digeser dengan top/left</td><td style="color:var(--muted)">Konteks untuk absolute child</td></tr>
+        <tr><td class="mono" style="color:var(--green)">absolute</td><td>Keluar dari flow, posisi relatif ke parent positioned</td><td style="color:var(--muted)">Tooltip, badge, dropdown</td></tr>
+        <tr><td class="mono" style="color:var(--green)">fixed</td><td>Relatif ke viewport — tidak bergerak saat scroll</td><td style="color:var(--muted)">Navbar sticky, floating button</td></tr>
+        <tr><td class="mono" style="color:var(--green)">sticky</td><td>Relatif hingga scroll melewati threshold, lalu fixed</td><td style="color:var(--muted)">Header tabel yang mengikuti scroll</td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="note">
+      <span class="lang-id">💡 absolute diposisikan relatif ke ancestor terdekat yang punya position ≠ static.</span>
+      <span class="lang-en" style="display:none">💡 absolute is positioned relative to the nearest ancestor with position ≠ static.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* Absolute dalam relative parent */
+.parent {
+  position: relative; /* konteks */
+  width: 200px;
+  height: 200px;
+  background: #eee;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: red;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* Fixed navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #1a1a2e;
+  z-index: 100;
+}</pre>
+      <pre class="code-body lang-en" style="display:none">/* Absolute inside relative parent */
+.parent {
+  position: relative; /* context */
+  width: 200px;
+  height: 200px;
+  background: #eee;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: red;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* Fixed navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #1a1a2e;
+  z-index: 100;
+}</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="position:relative;width:180px;height:100px;background:#e8e8e8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:sans-serif;font-size:13px;color:#333">Kotak parent<span style="position:absolute;top:8px;right:8px;background:red;color:white;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">99+</span></div></div>
+    </div>
+    <div class="note">💡 <strong>Aturan absolute:</strong> elemen absolute diposisikan relatif ke ancestor terdekat yang memiliki position selain static. Selalu beri <code style="font-family:monospace;color:var(--green)">position: relative</code> pada parent yang dimaksud.</div>
+
+    <div class="sub-heading" id="sh-display" style="color:var(--purple)">
+      <span class="lang-id">Display</span>
+      <span class="lang-en" style="display:none">CSS Display</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--purple)">Nilai</th><th style="color:var(--purple)">Perilaku</th><th style="color:var(--purple)">Contoh Tag Default</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">block</td><td>Mengambil lebar penuh, baris baru sebelum & sesudah</td><td style="color:var(--muted)">div, p, h1-h6, ul, section</td></tr>
+        <tr><td class="mono" style="color:var(--green)">inline</td><td>Ikut alur teks, width/height tidak berpengaruh</td><td style="color:var(--muted)">span, a, strong, em</td></tr>
+        <tr><td class="mono" style="color:var(--green)">inline-block</td><td>Ikut alur teks, tapi bisa set width/height/margin</td><td style="color:var(--muted)">img, button</td></tr>
+        <tr><td class="mono" style="color:var(--green)">flex</td><td>Container flexbox 1D</td><td style="color:var(--muted)">Navbar, card row, centering</td></tr>
+        <tr><td class="mono" style="color:var(--green)">grid</td><td>Container grid 2D</td><td style="color:var(--muted)">Layout halaman, galeri</td></tr>
+        <tr><td class="mono" style="color:var(--green)">none</td><td>Sembunyikan elemen — hilang dari layout</td><td style="color:var(--muted)">Toggle show/hide</td></tr>
+        <tr><td class="mono" style="color:var(--green)">contents</td><td>Elemen ini hilang, children langsung menjadi anak parent</td><td style="color:var(--muted)">Wrapper semantik tanpa efek layout</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 display: none menghilangkan elemen dari layout. visibility: hidden menyembunyikan tapi ruangnya tetap ada.</span>
+      <span class="lang-en" style="display:none">💡 display: none removes the element from layout. visibility: hidden hides it but keeps its space.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* Block vs Inline */
+div  { display: block; }   /* baris sendiri */
+span { display: inline; }  /* ikut teks */
+
+/* Inline-block: tombol sejajar */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #4361ee;
+  color: white;
+  border-radius: 6px;
+}
+
+/* Toggle show/hide */
+.modal        { display: none; }
+.modal.aktif  { display: flex; }</pre>
+      <pre class="code-body lang-en" style="display:none">/* Block vs Inline */
+div  { display: block; }   /* own line */
+span { display: inline; }  /* follows text */
+
+/* Inline-block: side-by-side buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #4361ee;
+  color: white;
+  border-radius: 6px;
+}
+
+/* Toggle show/hide */
+.modal        { display: none; }
+.modal.active { display: flex; }</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif;font-size:13px"><div style="background:#e8f4fd;padding:8px;margin-bottom:6px;border-radius:4px;color:#333"><strong>Block</strong> — mengisi lebar penuh</div><span style="background:#fef9e7;padding:4px 8px;border-radius:4px;color:#333;border:1px solid #f0c040">inline 1</span> <span style="background:#fef9e7;padding:4px 8px;border-radius:4px;color:#333;border:1px solid #f0c040">inline 2</span> <span style="background:#fef9e7;padding:4px 8px;border-radius:4px;color:#333;border:1px solid #f0c040">inline 3</span><div style="margin-top:8px;display:flex;gap:6px"><button style="display:inline-block;background:#4361ee;color:#fff;border:none;padding:6px 14px;border-radius:5px;cursor:pointer">Tombol 1</button><button style="display:inline-block;background:#9b5de5;color:#fff;border:none;padding:6px 14px;border-radius:5px;cursor:pointer">Tombol 2</button></div></div></div>
+    </div>
+    <div class="sub-heading" id="sh-responsive" style="color:var(--purple)">
+      <span class="lang-id">Responsive Design &amp; Media Query</span>
+      <span class="lang-en" style="display:none">Responsive Design &amp; Media Query</span>
+    </div>
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--purple)">Mobile First Approach</div>
+        <div class="col-item">Tulis CSS untuk mobile dulu (lebar kecil)</div>
+        <div class="col-item">Tambahkan <code style="font-family:monospace;color:var(--green)">min-width</code> untuk layar lebih besar</div>
+        <div class="col-item">Kebalikan dari desktop-first yang pakai <code style="font-family:monospace;color:var(--green)">max-width</code></div>
+        <div class="col-item">Lebih efisien — mobile adalah baseline</div>
+        <div class="col-item">Didukung Google untuk mobile indexing</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--cyan)">Breakpoint Umum</div>
+        <div class="col-item"><code style="font-family:monospace;color:var(--green)">480px</code> — Mobile kecil</div>
+        <div class="col-item"><code style="font-family:monospace;color:var(--green)">640px</code> — Mobile besar</div>
+        <div class="col-item"><code style="font-family:monospace;color:var(--green)">768px</code> — Tablet portrait</div>
+        <div class="col-item"><code style="font-family:monospace;color:var(--green)">1024px</code> — Tablet landscape / laptop</div>
+        <div class="col-item"><code style="font-family:monospace;color:var(--green)">1280px</code> — Desktop</div>
+        <div class="col-item"><code style="font-family:monospace;color:var(--green)">1536px</code> — Wide desktop</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-animation" style="color:var(--purple)">
+      <span class="lang-id">Animation &amp; Transition</span>
+      <span class="lang-en" style="display:none">Animation &amp; Transition</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--purple)">Property</th><th style="color:var(--purple)">Fungsi</th><th style="color:var(--purple)">Contoh Nilai</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">transition</td><td>Animasi perubahan properti CSS saat state change</td><td class="mono">all 0.3s ease</td></tr>
+        <tr><td class="mono" style="color:var(--green)">transition-property</td><td>Properti mana yang dianimasikan</td><td class="mono">background, transform, opacity</td></tr>
+        <tr><td class="mono" style="color:var(--green)">transition-duration</td><td>Durasi animasi</td><td class="mono">0.3s, 200ms</td></tr>
+        <tr><td class="mono" style="color:var(--green)">transition-timing-function</td><td>Kurva kecepatan animasi</td><td class="mono">ease, linear, ease-in-out, cubic-bezier()</td></tr>
+        <tr><td class="mono" style="color:var(--green)">animation</td><td>Animasi keyframe yang bisa loop</td><td class="mono">fadeIn 0.5s ease forwards</td></tr>
+        <tr><td class="mono" style="color:var(--green)">@keyframes</td><td>Definisi tahapan animasi</td><td class="mono">from { opacity:0 } to { opacity:1 }</td></tr>
+        <tr><td class="mono" style="color:var(--green)">animation-fill-mode</td><td>State setelah animasi selesai</td><td class="mono">forwards, backwards, both</td></tr>
+        <tr><td class="mono" style="color:var(--green)">transform</td><td>Transformasi visual tanpa reflow</td><td class="mono">translateY(-4px) scale(1.02) rotate(90deg)</td></tr>
+      </tbody>
+    </table></div>
+    
+    
+    <div class="note">
+      <span class="lang-id">💡 Animasikan hanya transform dan opacity untuk performa terbaik — diproses GPU, tidak reflow.</span>
+      <span class="lang-en" style="display:none">💡 Animate only transform and opacity for best performance — GPU-processed, no reflow.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* Transisi hover */
+.tombol {
+  background: #4361ee;
+  transform: translateY(0);
+  transition: background 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+.tombol:hover {
+  background: #3451d1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(67,97,238,0.4);
+}
+
+/* Animasi keyframe */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.5s ease forwards;
+}</pre>
+      <pre class="code-body lang-en" style="display:none">/* Hover transition */
+.button {
+  background: #4361ee;
+  transform: translateY(0);
+  transition: background 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+.button:hover {
+  background: #3451d1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(67,97,238,0.4);
+}
+
+/* Keyframe animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.5s ease forwards;
+}</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><style>.demo-btn{background:#4361ee;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:13px;transition:background .2s,transform .2s,box-shadow .2s;font-family:sans-serif}.demo-btn:hover{background:#3451d1;transform:translateY(-2px);box-shadow:0 8px 20px rgba(67,97,238,.4)}@keyframes fadeInUpDemo{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.demo-card-anim{animation:fadeInUpDemo .6s ease forwards;background:#f5f5f5;padding:12px 16px;border-radius:8px;font-size:13px;color:#333;font-family:sans-serif;margin-top:8px}</style><button class="demo-btn">Hover saya!</button><div class="demo-card-anim">Card dengan animasi fadeInUp ✨</div></div>
+    </div>
+    <div class="note">
+      <span class="lang-id">💡 Mobile-first: tulis CSS untuk mobile dulu, lalu min-width untuk layar lebih besar.</span>
+      <span class="lang-en" style="display:none">💡 Mobile-first: write CSS for mobile first, then use min-width for larger screens.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* Mobile First */
+.card {
+  width: 100%;       /* mobile: penuh */
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;  /* 1 kolom */
+  gap: 16px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card { padding: 24px; }
+}</pre>
+      <pre class="code-body lang-en" style="display:none">/* Mobile First */
+.card {
+  width: 100%;       /* mobile: full width */
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;  /* 1 column */
+  gap: 16px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card { padding: 24px; }
+}</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif"><p style="font-size:11px;color:#888;margin-bottom:8px">Simulasi 3-kolom (desktop):</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div style="background:#4361ee;color:#fff;padding:12px;border-radius:6px;font-size:12px;text-align:center">Card 1</div><div style="background:#9b5de5;color:#fff;padding:12px;border-radius:6px;font-size:12px;text-align:center">Card 2</div><div style="background:#06d6a0;color:#fff;padding:12px;border-radius:6px;font-size:12px;text-align:center">Card 3</div></div></div></div>
+    </div>
+    <div class="note">💡 Animasikan hanya <strong>transform</strong> dan <strong>opacity</strong> untuk performa terbaik — keduanya diproses di GPU, tidak menyebabkan reflow/repaint.</div>
+
+    <div class="sub-heading" id="sh-cssvariables" style="color:var(--purple)">
+      <span class="lang-id">CSS Variables</span>
+      <span class="lang-en" style="display:none">CSS Custom Properties</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--purple)">Konsep</th><th style="color:var(--purple)">Sintaks</th><th style="color:var(--purple)">Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">Deklarasi</td><td class="mono" style="color:var(--green)">--nama-variabel: nilai;</td><td style="color:var(--muted)">Definisikan di :root untuk global</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Penggunaan</td><td class="mono" style="color:var(--green)">color: var(--nama-variabel);</td><td style="color:var(--muted)">Bisa dipakai di mana saja dalam CSS</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Fallback</td><td class="mono" style="color:var(--green)">var(--warna, #fff)</td><td style="color:var(--muted)">Nilai default jika variabel tidak ada</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Override lokal</td><td class="mono" style="color:var(--green)">.dark { --bg: #000; }</td><td style="color:var(--muted)">Variabel bisa di-override per scope/class</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">JS access</td><td class="mono" style="color:var(--green)">getPropertyValue('--nama')</td><td style="color:var(--muted)">Bisa dibaca/diubah via JavaScript</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 CSS variables bisa dioverride per-scope, memudahkan implementasi dark mode.</span>
+      <span class="lang-en" style="display:none">💡 CSS variables can be overridden per scope, making dark mode easy to implement.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">:root {
+  --warna-utama: #4361ee;
+  --warna-bg: #ffffff;
+  --warna-teks: #111111;
+  --jari-jari: 8px;
+  --spasi: 16px;
+}
+
+/* Dark mode override */
+[data-tema="gelap"] {
+  --warna-bg: #0f0f17;
+  --warna-teks: #d4d4e8;
+}
+
+.tombol {
+  background: var(--warna-utama);
+  border-radius: var(--jari-jari);
+  padding: var(--spasi);
+  color: white;
+}
+
+.kartu {
+  background: var(--warna-bg);
+  color: var(--warna-teks);
+  padding: var(--spasi);
+}</pre>
+      <pre class="code-body lang-en" style="display:none">:root {
+  --primary: #4361ee;
+  --bg: #ffffff;
+  --text: #111111;
+  --radius: 8px;
+  --spacing: 16px;
+}
+
+/* Dark mode override */
+[data-theme="dark"] {
+  --bg: #0f0f17;
+  --text: #d4d4e8;
+}
+
+.button {
+  background: var(--primary);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  color: white;
+}
+
+.card {
+  background: var(--bg);
+  color: var(--text);
+  padding: var(--spacing);
+}</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif;font-size:13px"><div style="display:flex;gap:8px;margin-bottom:10px"><div style="background:#4361ee;color:#fff;padding:8px 16px;border-radius:8px">var(--primary)</div><div style="background:#9b5de5;color:#fff;padding:8px 16px;border-radius:8px">var(--purple)</div><div style="background:#06d6a0;color:#fff;padding:8px 16px;border-radius:8px">var(--green)</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="background:#fff;color:#111;padding:12px;border-radius:8px;border:1px solid #ddd">☀️ Light mode</div><div style="background:#0f0f17;color:#d4d4e8;padding:12px;border-radius:8px">🌙 Dark mode</div></div></div></div>
+    </div>
+    <div class="sub-heading" id="sh-selector" style="color:var(--purple)">
+      <span class="lang-id">Selector Specificity</span>
+      <span class="lang-en" style="display:none">Selector Specificity</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--purple)">Selector</th><th style="color:var(--purple)">Poin</th><th style="color:var(--purple)">Contoh</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--red)">!important</td><td style="color:var(--red);font-weight:700">10000</td><td class="mono">color: red !important</td></tr>
+        <tr><td class="mono">Inline style</td><td style="color:var(--orange);font-weight:700">1000</td><td class="mono">style="color:red"</td></tr>
+        <tr><td class="mono">#id</td><td style="color:var(--yellow);font-weight:700">100</td><td class="mono">#header { }</td></tr>
+        <tr><td class="mono">.class / :hover / [attr]</td><td style="color:var(--green);font-weight:700">10</td><td class="mono">.card  :hover  [type]</td></tr>
+        <tr><td class="mono">tag / ::before</td><td style="color:var(--teal);font-weight:700">1</td><td class="mono">p  h1  ::before</td></tr>
+        <tr><td class="mono">* universal</td><td style="color:var(--muted);font-weight:700">0</td><td class="mono">* { }</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Hindari !important kecuali terpaksa. Gunakan specificity yang tepat, bukan yang tertinggi.</span>
+      <span class="lang-en" style="display:none">💡 Avoid !important unless necessary. Use the right specificity, not the highest.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* Specificity dihitung (ID, Class, Tag) */
+p               { color: black; }  /* (0,0,1) */
+.teks           { color: blue; }   /* (0,1,0) */
+#judul          { color: red; }    /* (1,0,0) */
+#judul.teks     { color: green; }  /* (1,1,0) */
+
+/* Pseudo-class & attribute */
+a:hover         { color: purple; } /* (0,1,1) */
+input[type=text]{ border: 1px; }   /* (0,1,1) */
+
+/* Combinator */
+.nav > li       { display: flex; } /* child */
+.nav li         { padding: 8px; }  /* descendant */
+h2 + p          { margin: 0; }     /* adjacent */</pre>
+      <pre class="code-body lang-en" style="display:none">/* Specificity is counted as (ID, Class, Tag) */
+p               { color: black; }  /* (0,0,1) */
+.text           { color: blue; }   /* (0,1,0) */
+#title          { color: red; }    /* (1,0,0) */
+#title.text     { color: green; }  /* (1,1,0) */
+
+/* Pseudo-class & attribute */
+a:hover         { color: purple; } /* (0,1,1) */
+input[type=text]{ border: 1px; }   /* (0,1,1) */
+
+/* Combinator */
+.nav > li       { display: flex; } /* child only */
+.nav li         { padding: 8px; }  /* all descendants */
+h2 + p          { margin: 0; }     /* adjacent sibling */</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif;font-size:13px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:#fee2e2;color:#dc2626;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700">!important<br><small>10000</small></span><span style="background:#fef3c7;color:#d97706;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700">inline<br><small>1000</small></span><span style="background:#ede9fe;color:#7c3aed;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700">#id<br><small>100</small></span><span style="background:#d1fae5;color:#065f46;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700">.class<br><small>10</small></span><span style="background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700">tag<br><small>1</small></span><span style="background:#f3f4f6;color:#374151;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700">*<br><small>0</small></span></div></div></div>
+    </div>
+    <div class="sub-heading" id="sh-flexbox" style="color:var(--purple)">
+      <span class="lang-id">Flexbox vs CSS Grid</span>
+      <span class="lang-en" style="display:none">Flexbox vs CSS Grid</span>
+    </div>
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--purple)">Flexbox — 1 Dimensi</div>
+        <div class="col-item">Layout baris ATAU kolom (satu arah)</div>
+        <div class="col-item">Navbar, tombol group, card row</div>
+        <div class="col-item">Memusatkan elemen secara vertikal/horizontal</div>
+        <div class="col-item">space-between / space-around</div>
+        <div class="col-item">Item fleksibel ukurannya (flex: 1)</div>
+        <div class="col-item">Mudah dipahami pemula</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--cyan)">CSS Grid — 2 Dimensi</div>
+        <div class="col-item">Layout baris DAN kolom bersamaan</div>
+        <div class="col-item">Layout halaman penuh, dashboard</div>
+        <div class="col-item">Grid area bernama (header/sidebar/main)</div>
+        <div class="col-item">Posisi elemen tepat per sel</div>
+        <div class="col-item">Galeri foto, card grid</div>
+        <div class="col-item">Lebih powerful untuk layout kompleks</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-bem" style="color:var(--purple)">
+      <span class="lang-id">BEM Methodology</span>
+      <span class="lang-en" style="display:none">BEM Methodology</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--purple)">Konsep</th><th style="color:var(--purple)">Format</th><th style="color:var(--purple)">Contoh</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">Block</td><td class="mono" style="color:var(--cyan)">.block</td><td class="mono" style="color:var(--green)">.card  .navbar  .button</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Element</td><td class="mono" style="color:var(--cyan)">.block__element</td><td class="mono" style="color:var(--green)">.card__title  .navbar__link</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Modifier</td><td class="mono" style="color:var(--cyan)">.block--modifier</td><td class="mono" style="color:var(--green)">.button--primary  .card--featured</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Element + Mod</td><td class="mono" style="color:var(--cyan)">.block__el--mod</td><td class="mono" style="color:var(--green)">.card__title--large</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    
+    <div class="note">
+      <span class="lang-id">💡 BEM mencegah konflik nama class dan membuat kode CSS lebih mudah dibaca dan dikelola.</span>
+      <span class="lang-en" style="display:none">💡 BEM prevents class name conflicts and makes CSS more readable and maintainable.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* BEM — Komponen Card */
+.card { padding: 16px; border-radius: 8px; }
+.card--featured { border: 2px solid gold; }
+.card--dark     { background: #1a1a2e; }
+
+.card__image { width: 100%; border-radius: 6px; }
+.card__title { font-size: 18px; font-weight: bold; }
+.card__title--large { font-size: 24px; }
+.card__body  { color: #666; line-height: 1.6; }
+.card__footer { display: flex; justify-content: space-between; }
+
+/* HTML usage */
+/* &lt;div class="card card--featured"&gt;
+     &lt;img class="card__image"&gt;
+     &lt;h2 class="card__title card__title--large"&gt;
+     &lt;p class="card__body"&gt;
+   &lt;/div&gt; */</pre>
+      <pre class="code-body lang-en" style="display:none">/* BEM — Card Component */
+.card { padding: 16px; border-radius: 8px; }
+.card--featured { border: 2px solid gold; }
+.card--dark     { background: #1a1a2e; }
+
+.card__image { width: 100%; border-radius: 6px; }
+.card__title { font-size: 18px; font-weight: bold; }
+.card__title--large { font-size: 24px; }
+.card__body  { color: #666; line-height: 1.6; }
+.card__footer { display: flex; justify-content: space-between; }
+
+/* HTML usage */
+/* &lt;div class="card card--featured"&gt;
+     &lt;img class="card__image"&gt;
+     &lt;h2 class="card__title card__title--large"&gt;
+     &lt;p class="card__body"&gt;
+   &lt;/div&gt; */</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif;display:flex;gap:8px"><div style="border:1px solid #ddd;border-radius:8px;padding:12px;width:140px;font-size:12px;color:#333"><div style="background:#e8e8e8;height:60px;border-radius:4px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px">card__image</div><div style="font-weight:700;margin-bottom:4px">card__title</div><div style="color:#666;font-size:11px;margin-bottom:8px">card__body text</div><div style="display:flex;justify-content:space-between;font-size:10px;color:#999">card__footer left<span>right</span></div></div><div style="border:2px solid gold;border-radius:8px;padding:12px;width:140px;font-size:12px;color:#333"><div style="background:#fff9e6;height:60px;border-radius:4px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;color:#d4a017;font-size:11px">⭐ Featured</div><div style="font-weight:700;font-size:15px;margin-bottom:4px">title--large</div><div style="color:#666;font-size:11px">card--featured</div></div></div></div>
+    </div>
+    <div class="note">
+      <span class="lang-id">💡 Flexbox = 1 arah (baris ATAU kolom). Grid = 2 arah (baris DAN kolom). Kombinasikan keduanya.</span>
+      <span class="lang-en" style="display:none">💡 Flexbox = 1 direction (row OR column). Grid = 2 directions (row AND column). Combine both.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">/* FLEXBOX — navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 60px;
+  gap: 16px;
+}
+
+/* FLEXBOX — center element */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CSS GRID — layout halaman */
+.layout {
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'sidebar main'
+    'footer footer';
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr 60px;
+  min-height: 100vh;
+}
+
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }</pre>
+      <pre class="code-body lang-en" style="display:none">/* FLEXBOX — navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 60px;
+  gap: 16px;
+}
+
+/* FLEXBOX — center element */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CSS GRID — page layout */
+.layout {
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'sidebar main'
+    'footer footer';
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr 60px;
+  min-height: 100vh;
+}
+
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif;font-size:12px"><div style="background:#1a1a2e;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 12px;height:40px;border-radius:6px 6px 0 0"><span style="font-weight:700;color:#00d9ff">Logo</span><nav style="display:flex;gap:12px"><a style="color:#aaa;text-decoration:none">Home</a><a style="color:#aaa;text-decoration:none">About</a><a style="color:#aaa;text-decoration:none">Contact</a></nav></div><div style="display:grid;grid-template-columns:70px 1fr;gap:0;min-height:80px"><div style="background:#0e0e1a;color:#5a5a7a;padding:8px;font-size:11px;display:flex;align-items:center;justify-content:center">Sidebar</div><div style="background:#13131f;color:#d4d4e8;padding:8px;font-size:11px;display:flex;align-items:center">Main Content Area</div></div><div style="background:#1a1a2e;color:#5a5a7a;text-align:center;padding:6px;border-radius:0 0 6px 6px;font-size:11px">Footer</div></div></div>
+    </div>
+    <div class="sub-heading" style="color:var(--purple)">🎯 Latihan</div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th>#</th><th style="color:var(--purple)">Proyek</th><th style="color:var(--purple)">Fokus Latihan</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--purple);font-weight:700">1</td><td>Clone Website Populer</td><td style="color:var(--muted)">Recreate UI YouTube/Twitter — pixel perfect, Flexbox & Grid</td></tr>
+        <tr><td style="color:var(--purple);font-weight:700">2</td><td>Dashboard Admin Responsif</td><td style="color:var(--muted)">Grid layout, sidebar, card, media query, mobile-first</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 1 — JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="javascript">
+    <div class="section-eyebrow" style="color:var(--yellow)">Tahap 1 · Dasar Web</div>
+    <div class="stage-header reveal" style="border-color:rgba(255,209,102,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--yellow),transparent)"></div>
+      <div class="stage-num" style="color:var(--yellow)">01</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--yellow)">Wajib · Fondasi React</div>
+        <div class="stage-name">JavaScript</div>
+        <div class="stage-desc">Banyak orang langsung belajar React — jangan! JS adalah fondasinya.</div>
+      </div>
+    </div>
+
+    <div class="note">💡 Kuasai JavaScript hingga benar-benar paham sebelum lanjut ke React. Banyak bug React sebenarnya adalah bug JavaScript.</div>
+
+    <div class="sub-heading" style="color:var(--yellow)">Yang Harus Dikuasai</div>
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--yellow)">Dasar JavaScript</div>
+        <div class="col-item">Variable — var, let, const + perbedaannya</div>
+        <div class="col-item">Function & Arrow Function</div>
+        <div class="col-item">Scope & Closure</div>
+        <div class="col-item">Object & Destructuring</div>
+        <div class="col-item">Array & Methods (map, filter, reduce)</div>
+        <div class="col-item">Loop — for, forEach, map</div>
+        <div class="col-item">DOM Manipulation</div>
+        <div class="col-item">Event Handling</div>
+        <div class="col-item">Template Literal</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--orange)">Async & Modern JS</div>
+        <div class="col-item">Promise — .then().catch()</div>
+        <div class="col-item">Async / Await</div>
+        <div class="col-item">Fetch API — HTTP request</div>
+        <div class="col-item">Error Handling — try/catch</div>
+        <div class="col-item">Module — Import & Export</div>
+        <div class="col-item">JSON — parse & stringify</div>
+        <div class="col-item">localStorage & sessionStorage</div>
+        <div class="col-item">Spread & Rest operator</div>
+        <div class="col-item">Optional Chaining (?.) & Nullish (??)</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-array" style="color:var(--yellow)">
+      <span class="lang-id">Array Methods — Paling Sering Dipakai</span>
+      <span class="lang-en" style="display:none">Array Methods — Most Used</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th class="mono" style="color:var(--yellow)">Method</th><th style="color:var(--yellow)">Fungsi</th><th class="mono" style="color:var(--yellow)">Contoh</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">.map()</td><td>Transform setiap item, return array baru</td><td class="mono" style="color:var(--purple)">arr.map(x => x * 2)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.filter()</td><td>Filter item berdasar kondisi</td><td class="mono" style="color:var(--purple)">arr.filter(x => x > 5)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.reduce()</td><td>Akumulasi semua item menjadi 1 nilai</td><td class="mono" style="color:var(--purple)">arr.reduce((acc, x) => acc + x, 0)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.find()</td><td>Cari 1 item pertama yang cocok</td><td class="mono" style="color:var(--purple)">arr.find(x => x.id === 3)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.some()</td><td>Cek minimal 1 item cocok → boolean</td><td class="mono" style="color:var(--purple)">arr.some(x => x > 10)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.every()</td><td>Cek semua item cocok → boolean</td><td class="mono" style="color:var(--purple)">arr.every(x => x > 0)</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.forEach()</td><td>Iterasi tanpa return value</td><td class="mono" style="color:var(--purple)">arr.forEach(x => console.log(x))</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.includes()</td><td>Cek apakah item ada</td><td class="mono" style="color:var(--purple)">arr.includes('react')</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.flat()</td><td>Flatten nested array</td><td class="mono" style="color:var(--purple)">[[1,2],[3]].flat()</td></tr>
+        <tr><td class="mono" style="color:var(--green)">.sort()</td><td>Urutkan array (mutate!)</td><td class="mono" style="color:var(--purple)">arr.sort((a,b) => a - b)</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 map, filter, reduce tidak mengubah array asli. sort() mengubah array asli (mutate)!</span>
+      <span class="lang-en" style="display:none">💡 map, filter, reduce do not mutate the original array. sort() does mutate the original!</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">const angka = [1, 2, 3, 4, 5, 6];
+const produk = [
+  { id: 1, nama: 'Laptop', harga: 8000000 },
+  { id: 2, nama: 'Mouse',  harga: 150000 },
+  { id: 3, nama: 'Monitor',harga: 3000000 },
+];
+
+// map — tambahkan diskon 10%
+const diskon = angka.map(n => n * 0.9);
+// [0.9, 1.8, 2.7, 3.6, 4.5, 5.4]
+
+// filter — hanya produk di atas 1 juta
+const mahal = produk.filter(p => p.harga > 1000000);
+// [Laptop, Monitor]
+
+// reduce — total harga semua produk
+const total = produk.reduce((acc, p) => acc + p.harga, 0);
+// 11150000
+
+// find — cari produk by id
+const laptop = produk.find(p => p.id === 1);
+// { id: 1, nama: 'Laptop', harga: 8000000 }
+
+// sort — urutkan harga ascending
+const termurah = [...produk].sort((a,b) => a.harga - b.harga);
+// [Mouse, Monitor, Laptop]</pre>
+      <pre class="code-body lang-en" style="display:none">const numbers = [1, 2, 3, 4, 5, 6];
+const products = [
+  { id: 1, name: 'Laptop',  price: 800 },
+  { id: 2, name: 'Mouse',   price: 15 },
+  { id: 3, name: 'Monitor', price: 300 },
+];
+
+// map — add 10% tax
+const withTax = numbers.map(n => n * 1.1);
+// [1.1, 2.2, 3.3, 4.4, 5.5, 6.6]
+
+// filter — products over $100
+const expensive = products.filter(p => p.price > 100);
+// [Laptop, Monitor]
+
+// reduce — total cart price
+const total = products.reduce((acc, p) => acc + p.price, 0);
+// 1115
+
+// find — get product by id
+const laptop = products.find(p => p.id === 1);
+// { id: 1, name: 'Laptop', price: 800 }
+
+// sort — sort by price ascending
+const cheapest = [...products].sort((a,b) => a.price - b.price);
+// [Mouse, Monitor, Laptop]</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#1a1a2e;color:#06d6a0;font-family:monospace;font-size:12px;padding:14px;border-radius:8px;line-height:2"><div><span style="color:#888">// map:</span> [0.9, 1.8, 2.7, 3.6, 4.5, 5.4]</div><div><span style="color:#888">// filter mahal:</span> ["Laptop", "Monitor"]</div><div><span style="color:#888">// reduce total:</span> 11150000</div><div><span style="color:#888">// find id=1:</span> { nama: "Laptop", harga: 8000000 }</div><div><span style="color:#888">// sort termurah:</span> ["Mouse", "Monitor", "Laptop"]</div></div></div>
+    </div>
+    <div class="sub-heading" style="color:var(--yellow)">🎯 Latihan</div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th>#</th><th style="color:var(--yellow)">Proyek</th><th style="color:var(--yellow)">Konsep yang Dilatih</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--yellow);font-weight:700">1</td><td>To-Do List</td><td style="color:var(--muted)">DOM manipulation, event, localStorage, CRUD, filter</td></tr>
+        <tr><td style="color:var(--yellow);font-weight:700">2</td><td>Kalkulator</td><td style="color:var(--muted)">Event handling, state manual, operator logic</td></tr>
+        <tr><td style="color:var(--yellow);font-weight:700">3</td><td>Notes App</td><td style="color:var(--muted)">CRUD + localStorage + search + filter + categories</td></tr>
+        <tr><td style="color:var(--yellow);font-weight:700">★</td><td>Weather App (Bonus)</td><td style="color:var(--muted)">Fetch API, async/await, JSON, dynamic UI, error handling</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 2 — REACT
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="react">
+    <div class="section-eyebrow" style="color:var(--cyan)">Tahap 2</div>
+    <div class="stage-header reveal" style="border-color:rgba(0,217,255,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)"></div>
+      <div class="stage-num" style="color:var(--cyan)">02</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--cyan)">Setelah JavaScript Kuat</div>
+        <div class="stage-name">React</div>
+        <div class="stage-desc">UI library modern berbasis komponen dari Meta</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" style="color:var(--cyan)">Materi Dasar</div>
+    <div class="topics-grid reveal">
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>JSX</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>Components</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>Props</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>State</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>Event Handling</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>Conditional Rendering</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>List Rendering</a>
+      <a class="topic-card" href="#sh-jsx"><span class="topic-dot" style="background:var(--cyan)"></span>Key prop</a>
+    </div>
+
+
+    <div class="sub-heading" id="sh-jsx" style="color:var(--cyan)">
+      <span class="lang-id">JSX, Components, Props &amp; State</span>
+      <span class="lang-en" style="display:none">JSX, Components, Props &amp; State</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--cyan)">Konsep</th><th style="color:var(--cyan)">Penjelasan</th><th style="color:var(--cyan)">Contoh Singkat</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">JSX</td><td>Sintaks HTML di dalam JavaScript. Dikompilasi menjadi React.createElement()</td><td class="mono" style="color:var(--green)">return &lt;h1&gt;Hello&lt;/h1&gt;</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Component</td><td>Fungsi yang return JSX — unit terkecil UI React</td><td class="mono" style="color:var(--green)">function Card() { return &lt;div&gt;...&lt;/div&gt; }</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Props</td><td>Data yang dikirim dari parent ke child (read-only)</td><td class="mono" style="color:var(--green)">&lt;Card title="Halo" /&gt;</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">State</td><td>Data internal komponen yang bisa berubah & trigger re-render</td><td class="mono" style="color:var(--green)">const [count, setCount] = useState(0)</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Event</td><td>Handler interaksi user — onClick, onChange, onSubmit</td><td class="mono" style="color:var(--green)">&lt;button onClick={() =&gt; setCount(c+1)}&gt;</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Conditional</td><td>Render elemen secara kondisional</td><td class="mono" style="color:var(--green)">{isLoggedIn &amp;&amp; &lt;Dashboard /&gt;}</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">List Rendering</td><td>Render array menjadi elemen — wajib pakai key</td><td class="mono" style="color:var(--green)">{items.map(i =&gt; &lt;li key={i.id}&gt;{i.name}&lt;/li&gt;)}</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Key</td><td>ID unik tiap item dalam list — bantu React tracking perubahan</td><td class="mono" style="color:var(--green)">key={item.id} — jangan pakai index</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Key pada list wajib unik dan stabil — jangan pakai index sebagai key.</span>
+      <span class="lang-en" style="display:none">💡 List keys must be unique and stable — never use array index as key.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">// Komponen dengan Props
+function KartuProduk({ nama, harga, stok }) {
+  return (
+    &lt;div className="kartu"&gt;
+      &lt;h3&gt;{nama}&lt;/h3&gt;
+      &lt;p&gt;Rp {harga.toLocaleString()}&lt;/p&gt;
+      {stok &gt; 0
+        ? &lt;span className="tersedia"&gt;Tersedia&lt;/span&gt;
+        : &lt;span className="habis"&gt;Habis&lt;/span&gt;
+      }
+    &lt;/div&gt;
+  )
+}
+
+// List rendering dengan State
+function DaftarProduk() {
+  const [produk] = useState([
+    { id: 1, nama: 'Laptop', harga: 8000000, stok: 5 },
+    { id: 2, nama: 'Mouse',  harga: 150000,  stok: 0 },
+  ])
+
+  return (
+    &lt;div&gt;
+      {produk.map(p =&gt; (
+        &lt;KartuProduk
+          key={p.id}
+          nama={p.nama}
+          harga={p.harga}
+          stok={p.stok}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  )
+}</pre>
+      <pre class="code-body lang-en" style="display:none">// Component with Props
+function ProductCard({ name, price, stock }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;{name}&lt;/h3&gt;
+      &lt;p&gt;${price.toLocaleString()}&lt;/p&gt;
+      {stock &gt; 0
+        ? &lt;span className="available"&gt;In Stock&lt;/span&gt;
+        : &lt;span className="sold-out"&gt;Sold Out&lt;/span&gt;
+      }
+    &lt;/div&gt;
+  )
+}
+
+// List rendering with State
+function ProductList() {
+  const [products] = useState([
+    { id: 1, name: 'Laptop', price: 800, stock: 5 },
+    { id: 2, name: 'Mouse',  price: 15,  stock: 0 },
+  ])
+
+  return (
+    &lt;div&gt;
+      {products.map(p =&gt; (
+        &lt;ProductCard
+          key={p.id}
+          name={p.name}
+          price={p.price}
+          stock={p.stock}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  )
+}</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="font-family:sans-serif;display:flex;gap:8px"><div style="border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;color:#333;min-width:130px"><h4 style="margin:0 0 4px">Laptop</h4><p style="margin:0 0 8px;color:#666;font-size:12px">Rp 8.000.000</p><span style="background:#d1fae5;color:#065f46;font-size:11px;padding:2px 8px;border-radius:10px">✓ Tersedia</span></div><div style="border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;color:#333;min-width:130px"><h4 style="margin:0 0 4px">Mouse</h4><p style="margin:0 0 8px;color:#666;font-size:12px">Rp 150.000</p><span style="background:#fee2e2;color:#dc2626;font-size:11px;padding:2px 8px;border-radius:10px">✗ Habis</span></div></div></div>
+    </div>
+    <div class="sub-heading" id="sh-hooks" style="color:var(--cyan)">
+      <span class="lang-id">React Hooks — Kapan Dipakai?</span>
+      <span class="lang-en" style="display:none">React Hooks — When to Use?</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th class="mono" style="color:var(--cyan)">Hook</th><th style="color:var(--cyan)">Kapan Pakai</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--green)">useState</td><td>State lokal komponen — counter, form input, toggle visibility</td></tr>
+        <tr><td class="mono" style="color:var(--green)">useEffect</td><td>Side effects — fetch data, subscribe event, timer, cleanup</td></tr>
+        <tr><td class="mono" style="color:var(--green)">useContext</td><td>Konsumsi Context API — tema, user auth, bahasa</td></tr>
+        <tr><td class="mono" style="color:var(--green)">useRef</td><td>Akses DOM langsung, simpan nilai tanpa trigger re-render</td></tr>
+        <tr><td class="mono" style="color:var(--green)">useMemo</td><td>Cache hasil komputasi berat — jangan over-optimize!</td></tr>
+        <tr><td class="mono" style="color:var(--green)">useCallback</td><td>Cache fungsi agar referensi tidak berubah tiap render</td></tr>
+        <tr><td class="mono" style="color:var(--green)">useReducer</td><td>State kompleks dengan banyak aksi — seperti Redux mini</td></tr>
+        <tr><td class="mono" style="color:var(--green)">Custom Hook</td><td>Ekstrak logic reusable ke dalam fungsi use*() sendiri</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 Jangan panggil Hooks di dalam loop, kondisi, atau nested function. Selalu di top-level komponen.</span>
+      <span class="lang-en" style="display:none">💡 Never call Hooks inside loops, conditions, or nested functions. Always at the top level.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">// useState — form input
+function FormLogin() {
+  const [form, setForm] = useState({ email: '', password: '' })
+  const [error, setError] = useState('')
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  return &lt;input name="email" onChange={handleChange} /&gt;
+}
+
+// useEffect — fetch data saat mount
+function DaftarUser() {
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() =&gt; {
+    fetch('/api/users')
+      .then(r =&gt; r.json())
+      .then(data =&gt; {
+        setUsers(data)
+        setLoading(false)
+      })
+  }, []) // [] = jalan sekali saat mount
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;
+  return &lt;ul&gt;{users.map(u =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;
+}
+
+// Custom Hook
+function useLocalStorage(key, defaultValue) {
+  const [value, setValue] = useState(
+    () =&gt; JSON.parse(localStorage.getItem(key)) ?? defaultValue
+  )
+
+  const set = (v) =&gt; {
+    setValue(v)
+    localStorage.setItem(key, JSON.stringify(v))
+  }
+
+  return [value, set]
+}</pre>
+      <pre class="code-body lang-en" style="display:none">// useState — form input
+function LoginForm() {
+  const [form, setForm] = useState({ email: '', password: '' })
+  const [error, setError] = useState('')
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  return &lt;input name="email" onChange={handleChange} /&gt;
+}
+
+// useEffect — fetch data on mount
+function UserList() {
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() =&gt; {
+    fetch('/api/users')
+      .then(r =&gt; r.json())
+      .then(data =&gt; {
+        setUsers(data)
+        setLoading(false)
+      })
+  }, []) // [] = run once on mount
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;
+  return &lt;ul&gt;{users.map(u =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;
+}
+
+// Custom Hook
+function useLocalStorage(key, defaultValue) {
+  const [value, setValue] = useState(
+    () =&gt; JSON.parse(localStorage.getItem(key)) ?? defaultValue
+  )
+
+  const set = (v) =&gt; {
+    setValue(v)
+    localStorage.setItem(key, JSON.stringify(v))
+  }
+
+  return [value, set]
+}</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#1a1a2e;color:#d4d4e8;font-family:monospace;font-size:12px;padding:14px;border-radius:8px;line-height:1.8"><div><span style="color:#888">// useState:</span> <span style="color:#06d6a0">form berubah → re-render otomatis</span></div><div><span style="color:#888">// useEffect:</span> <span style="color:#00d9ff">jalan setelah render, [] = sekali</span></div><div><span style="color:#888">// useRef:</span>   <span style="color:#ffd166">nilai berubah, TIDAK re-render</span></div><div><span style="color:#888">// useMemo:</span>  <span style="color:#9b5de5">cache hasil hitungan berat</span></div><div style="margin-top:8px;padding:8px;background:#13131f;border-radius:4px;color:#06d6a0">✓ Rules: Panggil hooks hanya di top-level!</div></div></div>
+    </div>
+    <div class="sub-heading" id="sh-react-lanjutan" style="color:var(--cyan)">
+      <span class="lang-id">Materi Lanjutan</span>
+      <span class="lang-en" style="display:none">Advanced Topics</span>
+    </div>
+    <div class="topics-grid reveal">
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Context API</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>React Router v6</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Form Handling</a>
+      <a class="topic-card" href="#sh-statemanagement"><span class="topic-dot" style="background:var(--green)"></span>Redux Toolkit</a>
+      <a class="topic-card" href="#sh-statemanagement"><span class="topic-dot" style="background:var(--green)"></span>Zustand</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>API Integration</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Authentication</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Protected Route</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Error Handling</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Lazy Loading</a>
+      <a class="topic-card" href="#sh-react-lanjutan"><span class="topic-dot" style="background:var(--green)"></span>Code Splitting</a>
+      <a class="topic-card" href="#sh-statemanagement"><span class="topic-dot" style="background:var(--green)"></span>TanStack Query</a>
+    </div>
+
+    <div class="sub-heading" id="sh-statemanagement" style="color:var(--cyan)">
+      <span class="lang-id">State Management — Pilih Yang Mana?</span>
+      <span class="lang-en" style="display:none">State Management — Which to Choose?</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--cyan)">Tool</th><th style="color:var(--cyan)">Ukuran App</th><th style="color:var(--cyan)">Kompleksitas</th><th style="color:var(--cyan)">Cocok Untuk</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">useState + Context</td><td>Kecil–Sedang</td><td style="color:var(--green)">Rendah</td><td style="color:var(--muted)">App sederhana, auth global, tema</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Zustand</td><td>Sedang–Besar</td><td style="color:var(--yellow)">Rendah–Sedang</td><td style="color:var(--muted)">State global ringan, mudah setup, boilerplate sedikit</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Redux Toolkit</td><td>Besar</td><td style="color:var(--orange)">Sedang–Tinggi</td><td style="color:var(--muted)">Enterprise app, devtools, predictable state</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">TanStack Query</td><td>Semua</td><td style="color:var(--green)">Rendah</td><td style="color:var(--muted)">Server state, caching, background sync, pagination</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 3 — LARAVEL
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="laravel">
+    <div class="section-eyebrow" style="color:var(--orange)">Tahap 3</div>
+    <div class="stage-header reveal" style="border-color:rgba(247,127,0,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),transparent)"></div>
+      <div class="stage-num" style="color:var(--orange)">03</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--orange)">Backend · PHP</div>
+        <div class="stage-name">Laravel</div>
+        <div class="stage-desc">PHP framework yang elegan dengan ekosistem lengkap</div>
+      </div>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--orange)">Materi Dasar</div>
+        <div class="col-item">Routing — web.php & api.php</div>
+        <div class="col-item">Controller — handle request & response</div>
+        <div class="col-item">Model — Eloquent ORM</div>
+        <div class="col-item">View — Blade template engine</div>
+        <div class="col-item">Migration — schema database</div>
+        <div class="col-item">Seeder — isi data awal</div>
+        <div class="col-item">Factory — generate fake data</div>
+        <div class="col-item">Validation — FormRequest</div>
+        <div class="col-item">Authentication — Breeze/Sanctum</div>
+        <div class="col-item">Middleware — filter request</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--yellow)">Materi Lanjutan</div>
+        <div class="col-item">Eloquent ORM & Relationships</div>
+        <div class="col-item">API Resource — transform response</div>
+        <div class="col-item">Storage & File Upload</div>
+        <div class="col-item">Queue & Job — background process</div>
+        <div class="col-item">Scheduler — task otomatis</div>
+        <div class="col-item">Cache — Redis/database</div>
+        <div class="col-item">Notification — email/SMS/push</div>
+        <div class="col-item">Mail — SMTP, Mailtrap</div>
+        <div class="col-item">Event & Listener</div>
+        <div class="col-item">Observer — Model lifecycle</div>
+        <div class="col-item">Policy & Gate — authorization</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-eloquent" style="color:var(--orange)">
+      <span class="lang-id">Eloquent Relationships</span>
+      <span class="lang-en" style="display:none">Eloquent Relationships</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--orange)">Relasi</th><th class="mono" style="color:var(--orange)">Method</th><th style="color:var(--orange)">Contoh Kasus</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">One to One</td><td class="mono" style="color:var(--green)">hasOne / belongsTo</td><td style="color:var(--muted)">User hasOne Profile</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">One to Many</td><td class="mono" style="color:var(--green)">hasMany / belongsTo</td><td style="color:var(--muted)">Post hasMany Comment</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Many to Many</td><td class="mono" style="color:var(--green)">belongsToMany</td><td style="color:var(--muted)">User belongsToMany Role (via pivot table)</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Has Many Through</td><td class="mono" style="color:var(--green)">hasManyThrough</td><td style="color:var(--muted)">Country → User → Post</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Polymorphic</td><td class="mono" style="color:var(--green)">morphTo / morphMany</td><td style="color:var(--muted)">Comment bisa di Post atau Video</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Many-to-Many Poly</td><td class="mono" style="color:var(--green)">morphToMany</td><td style="color:var(--muted)">Tag di Post dan Video sekaligus</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sub-heading" id="sh-artisan" style="color:var(--orange)">
+      <span class="lang-id">Artisan Commands Penting</span>
+      <span class="lang-en" style="display:none">Essential Artisan Commands</span>
+    </div>
+    <div class="git-grid reveal">
+      <div class="git-row"><div class="git-cmd">php artisan make:model Post -mcr</div><div class="git-desc">Model + Migration + Controller</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan make:request StorePost</div><div class="git-desc">Form Request (validasi)</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan make:resource PostResource</div><div class="git-desc">API Resource transformer</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan make:middleware CheckAge</div><div class="git-desc">Custom middleware</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan make:job SendEmail</div><div class="git-desc">Queue job</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan make:observer PostObserver</div><div class="git-desc">Model observer</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan make:policy PostPolicy</div><div class="git-desc">Authorization policy</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan migrate:fresh --seed</div><div class="git-desc">Reset DB + isi ulang data</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan queue:work</div><div class="git-desc">Jalankan queue worker</div></div>
+      <div class="git-row"><div class="git-cmd">php artisan optimize</div><div class="git-desc">Cache config, route, views</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 4 — DATABASE
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="database">
+    <div class="section-eyebrow" style="color:var(--teal)">Tahap 4</div>
+    <div class="stage-header reveal" style="border-color:rgba(76,201,240,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent)"></div>
+      <div class="stage-num" style="color:var(--teal)">04</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--teal)">SQL · Penyimpanan Data</div>
+        <div class="stage-name">Database</div>
+        <div class="stage-desc">PostgreSQL atau MySQL — fondasi setiap aplikasi web</div>
+      </div>
+    </div>
+
+    <div class="topics-grid reveal">
+      <a class="topic-card" href="#sh-sql-dasar"><span class="topic-dot" style="background:var(--teal)"></span>SELECT & WHERE</a>
+      <a class="topic-card" href="#sh-sql-dasar"><span class="topic-dot" style="background:var(--teal)"></span>INSERT / UPDATE / DELETE</a>
+      <a class="topic-card" href="#sh-joins"><span class="topic-dot" style="background:var(--teal)"></span>JOIN (INNER/LEFT/RIGHT)</a>
+      <a class="topic-card" href="#sh-sql-dasar"><span class="topic-dot" style="background:var(--teal)"></span>GROUP BY & HAVING</a>
+      <a class="topic-card" href="#sh-sql-dasar"><span class="topic-dot" style="background:var(--teal)"></span>ORDER BY & LIMIT</a>
+      <a class="topic-card" href="#sh-index-db"><span class="topic-dot" style="background:var(--teal)"></span>Index</a>
+      <a class="topic-card" href="#sh-normalisasi"><span class="topic-dot" style="background:var(--teal)"></span>Transaction (ACID)</a>
+      <a class="topic-card" href="#sh-normalisasi"><span class="topic-dot" style="background:var(--teal)"></span>Foreign Key</a>
+      <a class="topic-card" href="#sh-normalisasi"><span class="topic-dot" style="background:var(--teal)"></span>Normalisasi 1NF–3NF</a>
+      <a class="topic-card" href="#sh-index-db"><span class="topic-dot" style="background:var(--teal)"></span>Subquery</a>
+      <a class="topic-card" href="#sh-index-db"><span class="topic-dot" style="background:var(--teal)"></span>View</a>
+      <a class="topic-card" href="#sh-index-db"><span class="topic-dot" style="background:var(--teal)"></span>Stored Procedure</a>
+    </div>
+
+
+    <div class="sub-heading" id="sh-sql-dasar" style="color:var(--teal)">
+      <span class="lang-id">SQL Dasar — SELECT, INSERT, UPDATE, DELETE</span>
+      <span class="lang-en" style="display:none">SQL Basics — CRUD Operations</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--teal)">Operasi</th><th style="color:var(--teal)">Sintaks Umum</th><th style="color:var(--teal)">Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">SELECT</td><td class="mono" style="color:var(--green)">SELECT kolom FROM tabel WHERE kondisi</td><td style="color:var(--muted)">Ambil data dari tabel</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">SELECT *</td><td class="mono" style="color:var(--green)">SELECT * FROM users</td><td style="color:var(--muted)">Ambil semua kolom (hindari di production)</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">WHERE</td><td class="mono" style="color:var(--green)">WHERE status = 'active' AND age &gt; 18</td><td style="color:var(--muted)">Filter baris berdasar kondisi</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">ORDER BY</td><td class="mono" style="color:var(--green)">ORDER BY created_at DESC</td><td style="color:var(--muted)">Urutkan hasil query</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">LIMIT</td><td class="mono" style="color:var(--green)">LIMIT 10 OFFSET 20</td><td style="color:var(--muted)">Batasi jumlah baris + pagination</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">INSERT</td><td class="mono" style="color:var(--green)">INSERT INTO users (name, email) VALUES ('Andi', 'a@b.com')</td><td style="color:var(--muted)">Tambah data baru</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">UPDATE</td><td class="mono" style="color:var(--green)">UPDATE users SET name='Budi' WHERE id=1</td><td style="color:var(--muted)">Ubah data yang ada</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">DELETE</td><td class="mono" style="color:var(--green)">DELETE FROM users WHERE id=1</td><td style="color:var(--muted)">Hapus data — selalu sertakan WHERE!</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">GROUP BY</td><td class="mono" style="color:var(--green)">SELECT category, COUNT(*) FROM products GROUP BY category</td><td style="color:var(--muted)">Kelompokkan baris untuk agregasi</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">HAVING</td><td class="mono" style="color:var(--green)">GROUP BY category HAVING COUNT(*) &gt; 5</td><td style="color:var(--muted)">Filter hasil GROUP BY (seperti WHERE tapi setelah agregasi)</td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="note">
+      <span class="lang-id">💡 Selalu sertakan WHERE pada UPDATE dan DELETE — tanpanya seluruh tabel terpengaruh!</span>
+      <span class="lang-en" style="display:none">💡 Always include WHERE on UPDATE and DELETE — without it, the entire table is affected!</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">-- SELECT dengan filter
+SELECT id, nama, email, created_at
+FROM users
+WHERE status = 'aktif' AND umur >= 18
+ORDER BY created_at DESC
+LIMIT 10 OFFSET 0;
+
+-- INSERT
+INSERT INTO produk (nama, harga, stok, kategori_id)
+VALUES ('Laptop Gaming', 15000000, 10, 3);
+
+-- UPDATE — WAJIB pakai WHERE!
+UPDATE produk
+SET harga = 14000000, updated_at = NOW()
+WHERE id = 5;
+
+-- DELETE — WAJIB pakai WHERE!
+DELETE FROM produk WHERE id = 5;
+
+-- GROUP BY + HAVING
+SELECT kategori_id, COUNT(*) as total, AVG(harga) as rata_harga
+FROM produk
+GROUP BY kategori_id
+HAVING COUNT(*) > 3
+ORDER BY total DESC;</pre>
+      <pre class="code-body lang-en" style="display:none">-- SELECT with filters
+SELECT id, name, email, created_at
+FROM users
+WHERE status = 'active' AND age >= 18
+ORDER BY created_at DESC
+LIMIT 10 OFFSET 0;
+
+-- INSERT
+INSERT INTO products (name, price, stock, category_id)
+VALUES ('Gaming Laptop', 1500, 10, 3);
+
+-- UPDATE — always include WHERE!
+UPDATE products
+SET price = 1400, updated_at = NOW()
+WHERE id = 5;
+
+-- DELETE — always include WHERE!
+DELETE FROM products WHERE id = 5;
+
+-- GROUP BY + HAVING
+SELECT category_id, COUNT(*) as total, AVG(price) as avg_price
+FROM products
+GROUP BY category_id
+HAVING COUNT(*) > 3
+ORDER BY total DESC;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#1a1a2e;color:#4cc9f0;font-family:monospace;font-size:11.5px;padding:14px;border-radius:8px;line-height:1.9"><div style="color:#888;margin-bottom:4px">-- Hasil query SELECT:</div><table style="border-collapse:collapse;width:100%;color:#d4d4e8;font-size:11px"><tr style="border-bottom:1px solid #2a2a45;color:#4cc9f0"><th style="text-align:left;padding:3px 8px">id</th><th style="text-align:left;padding:3px 8px">nama</th><th style="text-align:left;padding:3px 8px">status</th></tr><tr style="border-bottom:1px solid #1e1e32"><td style="padding:3px 8px">1</td><td style="padding:3px 8px">Andi</td><td style="padding:3px 8px;color:#06d6a0">aktif</td></tr><tr><td style="padding:3px 8px">2</td><td style="padding:3px 8px">Budi</td><td style="padding:3px 8px;color:#06d6a0">aktif</td></tr></table></div><div style="margin-top:8px;color:#ffd166">Query OK, 2 rows (0.003 sec)</div></div></div>
+    </div>
+    <div class="note">⚠️ Selalu sertakan <strong>WHERE</strong> saat UPDATE atau DELETE — tanpanya seluruh tabel akan dimodifikasi!</div>
+
+    <div class="sub-heading" id="sh-index-db" style="color:var(--teal)">
+      <span class="lang-id">Index, Subquery &amp; View</span>
+      <span class="lang-en" style="display:none">Index, Subquery &amp; View</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--teal)">Konsep</th><th style="color:var(--teal)">Fungsi</th><th style="color:var(--teal)">Kapan Pakai</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">INDEX</td><td>Struktur data yang mempercepat pencarian query</td><td style="color:var(--muted)">Kolom yang sering dipakai di WHERE, JOIN, ORDER BY</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">UNIQUE INDEX</td><td>Index + constraint nilai tidak boleh duplikat</td><td style="color:var(--muted)">Email, username, slug</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">COMPOSITE INDEX</td><td>Index pada lebih dari 1 kolom sekaligus</td><td style="color:var(--muted)">Query yang filter beberapa kolom bersamaan</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Subquery</td><td>Query di dalam query</td><td style="color:var(--muted)">SELECT * FROM orders WHERE user_id IN (SELECT id FROM users WHERE active=1)</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">VIEW</td><td>Query tersimpan yang bisa dipanggil seperti tabel</td><td style="color:var(--muted)">Menyederhanakan query kompleks yang sering dipakai</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">Stored Procedure</td><td>Kumpulan SQL tersimpan di server yang bisa dipanggil</td><td style="color:var(--muted)">Logika bisnis di level DB, batch processing</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sub-heading" id="sh-joins" style="color:var(--teal)">
+      <span class="lang-id">JOIN Types</span>
+      <span class="lang-en" style="display:none">SQL JOIN Types</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--teal)">JOIN Type</th><th style="color:var(--teal)">Hasil</th><th style="color:var(--teal)">Kapan Pakai</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--white)">INNER JOIN</td><td>Hanya baris yang cocok di kedua tabel</td><td style="color:var(--muted)">Data terhubung wajib ada di kedua sisi</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">LEFT JOIN</td><td>Semua baris kiri + cocok kanan (NULL jika tidak ada)</td><td style="color:var(--muted)">Data kiri wajib tampil meski tidak ada di kanan</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">RIGHT JOIN</td><td>Semua baris kanan + cocok kiri</td><td style="color:var(--muted)">Data kanan wajib tampil</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">FULL OUTER JOIN</td><td>Semua baris kedua tabel</td><td style="color:var(--muted)">Semua data tanpa terkecuali</td></tr>
+        <tr><td style="font-weight:600;color:var(--white)">SELF JOIN</td><td>Join tabel dengan dirinya sendiri</td><td style="color:var(--muted)">Hierarki, relasi manager–employee</td></tr>
+      </tbody>
+    </table></div>
+
+    
+    <div class="note">
+      <span class="lang-id">💡 INNER JOIN paling sering dipakai. Selalu sertakan ON yang tepat agar tidak cartesian product.</span>
+      <span class="lang-en" style="display:none">💡 INNER JOIN is most common. Always include proper ON clause to avoid cartesian product.</span>
+    </div>
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="lang-id code-label">Contoh Kode</span>
+        <span class="lang-en code-label" style="display:none">Example Code</span>
+      </div>
+      <pre class="code-body lang-id">-- INNER JOIN: tampilkan order beserta nama user
+SELECT o.id, u.nama, o.total, o.status
+FROM orders o
+INNER JOIN users u ON o.user_id = u.id
+WHERE o.status = 'selesai';
+
+-- LEFT JOIN: semua user + order mereka (null jika belum pernah order)
+SELECT u.nama, COUNT(o.id) as total_order, SUM(o.total) as total_belanja
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.nama;
+
+-- JOIN 3 tabel
+SELECT o.id, u.nama, p.nama as produk, oi.qty, oi.harga
+FROM order_items oi
+JOIN orders  o ON oi.order_id  = o.id
+JOIN users   u ON o.user_id    = u.id
+JOIN produk  p ON oi.produk_id = p.id
+WHERE o.id = 100;</pre>
+      <pre class="code-body lang-en" style="display:none">-- INNER JOIN: orders with user names
+SELECT o.id, u.name, o.total, o.status
+FROM orders o
+INNER JOIN users u ON o.user_id = u.id
+WHERE o.status = 'completed';
+
+-- LEFT JOIN: all users + their orders (null if no orders)
+SELECT u.name, COUNT(o.id) as order_count, SUM(o.total) as total_spent
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.name;
+
+-- 3-table JOIN
+SELECT o.id, u.name, p.name as product, oi.qty, oi.price
+FROM order_items oi
+JOIN orders   o ON oi.order_id  = o.id
+JOIN users    u ON o.user_id    = u.id
+JOIN products p ON oi.product_id = p.id
+WHERE o.id = 100;</pre>
+    </div>
+    <div class="output-block reveal">
+      <div class="output-label">▶ Output</div>
+      <div class="output-preview"><div style="background:#1a1a2e;font-family:monospace;font-size:11px;padding:14px;border-radius:8px;line-height:1.9"><div style="color:#888;margin-bottom:4px">-- INNER JOIN result:</div><table style="border-collapse:collapse;width:100%;color:#d4d4e8;font-size:11px"><tr style="border-bottom:1px solid #2a2a45;color:#4cc9f0"><th style="text-align:left;padding:3px 8px">o.id</th><th style="text-align:left;padding:3px 8px">u.nama</th><th style="text-align:left;padding:3px 8px">total</th><th style="text-align:left;padding:3px 8px">status</th></tr><tr style="border-bottom:1px solid #1e1e32"><td style="padding:3px 8px">1</td><td style="padding:3px 8px">Andi</td><td style="padding:3px 8px">150.000</td><td style="padding:3px 8px;color:#06d6a0">selesai</td></tr><tr><td style="padding:3px 8px">2</td><td style="padding:3px 8px">Budi</td><td style="padding:3px 8px">85.000</td><td style="padding:3px 8px;color:#06d6a0">selesai</td></tr></table></div><div style="margin-top:8px;color:#ffd166">2 rows in set (0.005 sec)</div></div></div>
+    </div>
+    <div class="sub-heading" id="sh-normalisasi" style="color:var(--teal)">Normalisasi & Best Practices</div>
+    <ul class="bullet-list reveal">
+      <li>1NF: Tidak ada kolom multi-value — setiap sel atomik, tidak ada repeating group</li>
+      <li>2NF: Memenuhi 1NF + setiap non-key attribute bergantung penuh pada Primary Key</li>
+      <li>3NF: Memenuhi 2NF + tidak ada transitive dependency antar non-key column</li>
+      <li>Index pada kolom yang sering dipakai di WHERE, JOIN, dan ORDER BY</li>
+      <li>Foreign Key untuk jaga integritas referensial antar tabel</li>
+      <li>Transaction (ACID) untuk operasi yang harus sukses semua atau gagal semua</li>
+      <li>Hindari SELECT * di production — sebutkan kolom yang dibutuhkan saja</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 5 — REST API
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="restapi">
+    <div class="section-eyebrow" style="color:var(--pink)">Tahap 5</div>
+    <div class="stage-header reveal" style="border-color:rgba(247,37,133,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pink),transparent)"></div>
+      <div class="stage-num" style="color:var(--pink)">05</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--pink)">React + Laravel · Terpisah</div>
+        <div class="stage-name">REST API</div>
+        <div class="stage-desc">Komunikasi terstandar antara frontend React dan backend Laravel</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-httpmethods" style="color:var(--pink)">
+      <span class="lang-id">HTTP Methods</span>
+      <span class="lang-en" style="display:none">HTTP Methods</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--pink)">Method</th><th style="color:var(--pink)">CRUD</th><th style="color:var(--pink)">Idempotent</th><th style="color:var(--pink)">Contoh Endpoint</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;color:var(--green)">GET</td><td>Read</td><td style="color:var(--green)">✓ Ya</td><td class="mono">GET /api/posts</td></tr>
+        <tr><td style="font-weight:700;color:var(--cyan)">POST</td><td>Create</td><td style="color:var(--red)">✗ Tidak</td><td class="mono">POST /api/posts</td></tr>
+        <tr><td style="font-weight:700;color:var(--yellow)">PUT</td><td>Update (full)</td><td style="color:var(--green)">✓ Ya</td><td class="mono">PUT /api/posts/1</td></tr>
+        <tr><td style="font-weight:700;color:var(--orange)">PATCH</td><td>Update (partial)</td><td style="color:var(--green)">✓ Ya</td><td class="mono">PATCH /api/posts/1</td></tr>
+        <tr><td style="font-weight:700;color:var(--red)">DELETE</td><td>Delete</td><td style="color:var(--green)">✓ Ya</td><td class="mono">DELETE /api/posts/1</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sub-heading" id="sh-statuscodes" style="color:var(--pink)">
+      <span class="lang-id">HTTP Status Codes</span>
+      <span class="lang-en" style="display:none">HTTP Status Codes</span>
+    </div>
+    <div class="status-grid reveal">
+      <div class="status-card"><div class="status-code" style="color:var(--green)">200</div><div class="status-title">OK</div><div class="status-desc">GET, PUT, PATCH berhasil</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--green)">201</div><div class="status-title">Created</div><div class="status-desc">POST berhasil buat resource baru</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--green)">204</div><div class="status-title">No Content</div><div class="status-desc">DELETE sukses, tidak ada body</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--yellow)">400</div><div class="status-title">Bad Request</div><div class="status-desc">Request tidak valid / input salah</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--orange)">401</div><div class="status-title">Unauthorized</div><div class="status-desc">Token tidak ada atau expired</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--orange)">403</div><div class="status-title">Forbidden</div><div class="status-desc">Auth OK tapi tidak punya izin</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--orange)">404</div><div class="status-title">Not Found</div><div class="status-desc">Resource tidak ada di database</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--orange)">422</div><div class="status-title">Unprocessable</div><div class="status-desc">Validasi gagal (Laravel default)</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--red)">429</div><div class="status-title">Too Many Requests</div><div class="status-desc">Rate limit tercapai</div></div>
+      <div class="status-card"><div class="status-code" style="color:var(--red)">500</div><div class="status-title">Server Error</div><div class="status-desc">Exception tidak tertangani</div></div>
+    </div>
+
+    <div class="sub-heading" id="sh-apifeatures" style="color:var(--pink)">
+      <span class="lang-id">Fitur REST API Wajib Implementasi</span>
+      <span class="lang-en" style="display:none">Required REST API Features</span>
+    </div>
+    <ul class="bullet-list reveal">
+      <li>Pagination: <code style="color:var(--green);font-family:monospace">?page=1&amp;per_page=10</code> — jangan return semua data sekaligus</li>
+      <li>Filtering: <code style="color:var(--green);font-family:monospace">?status=active&amp;category=tech</code> — query params</li>
+      <li>Sorting: <code style="color:var(--green);font-family:monospace">?sort=created_at&amp;order=desc</code></li>
+      <li>Search: <code style="color:var(--green);font-family:monospace">?q=keyword</code> — filter berdasar pencarian fulltext</li>
+      <li>Authentication: Bearer token di header <code style="color:var(--green);font-family:monospace">Authorization: Bearer {token}</code></li>
+      <li>Versioning: <code style="color:var(--green);font-family:monospace">/api/v1/</code> — hindari breaking change ke client lama</li>
+      <li>Upload File: multipart/form-data, validasi MIME type & size, simpan di storage</li>
+      <li>Rate Limiting: throttle middleware — cegah abuse dan brute force</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 6 — GIT
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="git">
+    <div class="section-eyebrow" style="color:var(--green)">Tahap 6</div>
+    <div class="stage-header reveal" style="border-color:rgba(6,214,160,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),transparent)"></div>
+      <div class="stage-num" style="color:var(--green)">06</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--green)">Version Control · Wajib</div>
+        <div class="stage-name">Git</div>
+        <div class="stage-desc">Kelola versi kode dan kolaborasi tim secara profesional</div>
+      </div>
+    </div>
+
+    <div class="note">💡 Minimal kuasai: init, clone, add, commit, branch, merge, pull, push. Rebase opsional tapi berguna.</div>
+
+    <div class="git-grid reveal">
+      <div class="git-row"><div class="git-cmd">git init</div><div class="git-desc">Inisialisasi repo baru</div></div>
+      <div class="git-row"><div class="git-cmd">git clone &lt;url&gt;</div><div class="git-desc">Clone repo dari remote</div></div>
+      <div class="git-row"><div class="git-cmd">git add .</div><div class="git-desc">Stage semua perubahan</div></div>
+      <div class="git-row"><div class="git-cmd">git commit -m 'pesan'</div><div class="git-desc">Commit dengan pesan</div></div>
+      <div class="git-row"><div class="git-cmd">git push origin main</div><div class="git-desc">Push ke remote branch main</div></div>
+      <div class="git-row"><div class="git-cmd">git pull origin main</div><div class="git-desc">Ambil update dari remote</div></div>
+      <div class="git-row"><div class="git-cmd">git branch feature/login</div><div class="git-desc">Buat branch baru</div></div>
+      <div class="git-row"><div class="git-cmd">git checkout -b feature/x</div><div class="git-desc">Buat + pindah branch sekaligus</div></div>
+      <div class="git-row"><div class="git-cmd">git merge feature/login</div><div class="git-desc">Merge branch ke current</div></div>
+      <div class="git-row"><div class="git-cmd">git rebase main</div><div class="git-desc">Rebase ke atas main (opsional)</div></div>
+      <div class="git-row"><div class="git-cmd">git stash</div><div class="git-desc">Simpan perubahan sementara</div></div>
+      <div class="git-row"><div class="git-cmd">git stash pop</div><div class="git-desc">Kembalikan perubahan dari stash</div></div>
+      <div class="git-row"><div class="git-cmd">git log --oneline</div><div class="git-desc">Lihat history commit ringkas</div></div>
+      <div class="git-row"><div class="git-cmd">git diff</div><div class="git-desc">Lihat perubahan belum di-stage</div></div>
+      <div class="git-row"><div class="git-cmd">git reset HEAD~1</div><div class="git-desc">Undo commit terakhir (keep changes)</div></div>
+      <div class="git-row"><div class="git-cmd">git revert &lt;hash&gt;</div><div class="git-desc">Buat commit baru yang membatalkan commit lama</div></div>
+    </div>
+
+    <div class="note">🔀 Git Flow: <strong>main</strong> (production) → <strong>develop</strong> → <strong>feature/xxx</strong> → Pull Request → Code Review → Merge</div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 7 — DEPLOYMENT
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="deployment">
+    <div class="section-eyebrow" style="color:var(--red)">Tahap 7</div>
+    <div class="stage-header reveal" style="border-color:rgba(230,57,70,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent)"></div>
+      <div class="stage-num" style="color:var(--red)">07</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--red)">Production · Go Live</div>
+        <div class="stage-name">Deployment</div>
+        <div class="stage-desc">Membawa aplikasi ke production agar bisa diakses publik</div>
+      </div>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--cyan)">Frontend Deployment</div>
+        <div class="col-item">Vercel — React/Next.js, gratis, deploy otomatis dari GitHub</div>
+        <div class="col-item">Netlify — static site, forms, edge functions</div>
+        <div class="col-item">GitHub Pages — HTML/CSS statis gratis</div>
+        <div class="col-item">Cloudflare Pages — CDN global, gratis tier</div>
+        <div class="col-item">Connect repo GitHub → auto deploy saat push ke main</div>
+        <div class="col-item">Custom domain + HTTPS otomatis</div>
+        <div class="col-item">Environment variables via dashboard</div>
+        <div class="col-item">Preview URL untuk setiap branch/PR</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--orange)">Backend Deployment</div>
+        <div class="col-item">VPS Ubuntu — DigitalOcean, Vultr, Hetzner, Contabo</div>
+        <div class="col-item">Nginx sebagai web server + reverse proxy</div>
+        <div class="col-item">PHP-FPM untuk menjalankan Laravel</div>
+        <div class="col-item">MySQL/PostgreSQL sebagai database server</div>
+        <div class="col-item">Certbot + Let's Encrypt untuk SSL/HTTPS gratis</div>
+        <div class="col-item">Supervisor untuk queue worker Laravel</div>
+        <div class="col-item">Docker untuk containerisasi (opsional, recommended)</div>
+        <div class="col-item">UFW firewall + Fail2ban untuk keamanan server</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-prodchecklist" style="color:var(--red)">
+      <span class="lang-id">Checklist Production</span>
+      <span class="lang-en" style="display:none">Production Checklist</span>
+    </div>
+    <div class="checklist reveal">
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>APP_ENV=production, APP_DEBUG=false di .env</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>php artisan optimize — cache config, route, views</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>HTTPS aktif, redirect HTTP ke HTTPS</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>Database backup otomatis terjadwal</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>Error monitoring — Sentry atau Bugsnag</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>Log rotation agar storage tidak penuh</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>Queue worker berjalan via Supervisor</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>Rate limiting aktif di semua API endpoint</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>CORS dikonfigurasi — izinkan domain yang benar saja</div>
+      <div class="check-item"><span class="check-icon" style="color:var(--green)">✓</span>Storage link: php artisan storage:link</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 8 — CLEAN CODE
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="cleancode">
+    <div class="section-eyebrow" style="color:var(--violet)">Tahap 8</div>
+    <div class="stage-header reveal" style="border-color:rgba(123,45,139,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),transparent)"></div>
+      <div class="stage-num" style="color:var(--violet)">08</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--violet)">Architecture · Best Practices</div>
+        <div class="stage-name">Clean Code</div>
+        <div class="stage-desc">Kode yang mudah dibaca, dipelihara, dan dikembangkan tim</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-solid" style="color:var(--violet)">
+      <span class="lang-id">Prinsip Utama</span>
+      <span class="lang-en" style="display:none">Core Principles</span>
+    </div>
+    <div class="principle-cards reveal">
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--violet)">SOLID — S</div><div class="principle-name">Single Responsibility</div><div class="principle-desc">Setiap class/fungsi hanya punya 1 alasan untuk berubah</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--violet)">SOLID — O</div><div class="principle-name">Open/Closed</div><div class="principle-desc">Terbuka untuk ekstensi, tertutup untuk modifikasi langsung</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--violet)">SOLID — L</div><div class="principle-name">Liskov Substitution</div><div class="principle-desc">Subclass bisa menggantikan parent class tanpa masalah</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--violet)">SOLID — I</div><div class="principle-name">Interface Segregation</div><div class="principle-desc">Jangan paksa implement interface yang tidak dipakai</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--violet)">SOLID — D</div><div class="principle-name">Dependency Inversion</div><div class="principle-desc">Depend pada abstraksi, bukan implementasi konkret</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--cyan)">DRY</div><div class="principle-name">Don't Repeat Yourself</div><div class="principle-desc">Setiap logika hanya ada di 1 tempat — tidak dicopy-paste</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--green)">KISS</div><div class="principle-name">Keep It Simple</div><div class="principle-desc">Solusi paling sederhana yang bekerja adalah yang terbaik</div></div>
+      <div class="principle-card"><div class="principle-abbr" style="color:var(--yellow)">YAGNI</div><div class="principle-name">You Ain't Gonna Need It</div><div class="principle-desc">Jangan implementasikan fitur yang belum dibutuhkan sekarang</div></div>
+    </div>
+
+    <div class="sub-heading" id="sh-patterns" style="color:var(--violet)">
+      <span class="lang-id">Design Patterns di Laravel</span>
+      <span class="lang-en" style="display:none">Design Patterns in Laravel</span>
+    </div>
+    <ul class="bullet-list reveal">
+      <li><strong style="color:var(--white)">Repository Pattern</strong> — Abstraksi akses database: Controller → Repository Interface → Repository → Model</li>
+      <li><strong style="color:var(--white)">Service Layer</strong> — Logika bisnis di Service class. Controller hanya terima request dan return response</li>
+      <li><strong style="color:var(--white)">Factory Pattern</strong> — Buat objek kompleks tanpa mengekspos logika pembuatannya</li>
+      <li><strong style="color:var(--white)">Observer Pattern</strong> — Model Observer yang auto trigger saat created/updated/deleted</li>
+      <li><strong style="color:var(--white)">Strategy Pattern</strong> — Tukar algoritma tanpa ubah kode yang memakainya</li>
+      <li><strong style="color:var(--white)">Decorator Pattern</strong> — Tambah behavior ke objek tanpa mengubah class aslinya</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 9 — TESTING
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="testing">
+    <div class="section-eyebrow" style="color:var(--indigo)">Tahap 9</div>
+    <div class="stage-header reveal" style="border-color:rgba(58,12,163,0.4)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--indigo),transparent)"></div>
+      <div class="stage-num" style="color:var(--indigo)">09</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:#6a4deb)">Quality Assurance</div>
+        <div class="stage-name">Testing</div>
+        <div class="stage-desc">Kode yang teruji adalah kode yang bisa dipercaya</div>
+      </div>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--cyan)">React Testing</div>
+        <div class="col-item">Vitest / Jest — unit & component test</div>
+        <div class="col-item">React Testing Library (RTL)</div>
+        <div class="col-item">render(), screen.getByText()</div>
+        <div class="col-item">fireEvent / userEvent untuk simulasi interaksi</div>
+        <div class="col-item">MSW (Mock Service Worker) untuk mock API</div>
+        <div class="col-item">Snapshot testing</div>
+        <div class="col-item">Coverage report — target minimal 80%</div>
+      </div>
+      <div class="col-panel">
+        <div class="col-title" style="color:var(--green)">Laravel Testing</div>
+        <div class="col-item">PHPUnit — framework testing bawaan Laravel</div>
+        <div class="col-item">php artisan make:test PostTest</div>
+        <div class="col-item">Feature Test — test endpoint HTTP end-to-end</div>
+        <div class="col-item">Unit Test — test class/method terisolasi</div>
+        <div class="col-item">RefreshDatabase trait untuk reset DB tiap test</div>
+        <div class="col-item">Factory untuk generate test data otomatis</div>
+        <div class="col-item">php artisan test --coverage</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-testpyramid" style="color:var(--indigo)">
+      <span class="lang-id">Testing Pyramid</span>
+      <span class="lang-en" style="display:none">Testing Pyramid</span>
+    </div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th>Level</th><th>Porsi</th><th>Kecepatan</th><th>Contoh Tool</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;color:var(--red)">E2E Test</td><td style="color:var(--muted)">~10%</td><td style="color:var(--red)">Lambat</td><td style="color:var(--muted)">Cypress, Playwright — simulasi user flow penuh</td></tr>
+        <tr><td style="font-weight:600;color:var(--yellow)">Integration Test</td><td style="color:var(--muted)">~20%</td><td style="color:var(--yellow)">Sedang</td><td style="color:var(--muted)">API endpoint, database query test</td></tr>
+        <tr><td style="font-weight:600;color:var(--green)">Unit Test</td><td style="color:var(--muted)">~70%</td><td style="color:var(--green)">Cepat</td><td style="color:var(--muted)">Fungsi, method, komponen terisolasi</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TAHAP 10 — SECURITY
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="security">
+    <div class="section-eyebrow" style="color:var(--magenta)">Tahap 10</div>
+    <div class="stage-header reveal" style="border-color:rgba(181,23,158,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--magenta),transparent)"></div>
+      <div class="stage-num" style="color:var(--magenta)">10</div>
+      <div class="stage-info">
+        <div class="stage-tag" style="color:var(--magenta)">Keamanan Aplikasi</div>
+        <div class="stage-name">Security</div>
+        <div class="stage-desc">Lindungi aplikasi dan data pengguna dari serangan umum</div>
+      </div>
+    </div>
+
+    <div class="sub-heading" id="sh-threats" style="color:var(--magenta)">Ancaman & Mitigasi</div>
+    <div class="data-table-wrap"><table class="data-table reveal">
+      <thead><tr><th style="color:var(--magenta)">Ancaman</th><th style="color:var(--magenta)">Di Laravel</th><th style="color:var(--magenta)">Di React</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">XSS</td>
+          <td>Blade auto-escape <code style="color:var(--green);font-family:monospace">{{ }}</code>, hindari <code style="color:var(--red);font-family:monospace">{!! !!}</code></td>
+          <td style="color:var(--muted)">React auto-escape JSX, hindari dangerouslySetInnerHTML</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">CSRF</td>
+          <td><code style="color:var(--green);font-family:monospace">@csrf</code> token di form, Sanctum cookie</td>
+          <td style="color:var(--muted)">SameSite cookie, CSRF header di request</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">SQL Injection</td>
+          <td>Gunakan Eloquent & Query Builder — parameterized query</td>
+          <td style="color:var(--muted)">Tidak berlaku langsung — sudah ditangani backend</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">Broken Auth</td>
+          <td>Sanctum/Passport, bcrypt password, token expiry</td>
+          <td style="color:var(--muted)">Secure token storage, auto logout saat expired</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">Sensitive Data</td>
+          <td>Enkripsi data sensitif, HTTPS wajib</td>
+          <td style="color:var(--muted)">Jangan simpan token sensitif di localStorage</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">Rate Limiting</td>
+          <td>throttle middleware di routes</td>
+          <td style="color:var(--muted)">Tampilkan pesan error 429 yang informatif</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">File Upload</td>
+          <td>Validasi MIME type, simpan di private storage</td>
+          <td style="color:var(--muted)">Validasi ukuran & type di frontend sebelum upload</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--yellow)">Authorization</td>
+          <td>Policy & Gate, cek kepemilikan resource</td>
+          <td style="color:var(--muted)">Protected Route, sembunyikan UI berdasar role</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+    <div class="sub-heading" id="sh-passwords" style="color:var(--magenta)">
+      <span class="lang-id">Password Security</span>
+      <span class="lang-en" style="display:none">Password Security</span>
+    </div>
+    <ul class="bullet-list reveal">
+      <li>Gunakan bcrypt (Laravel default) atau Argon2 — JANGAN MD5 atau SHA1</li>
+      <li>Minimum 8 karakter, campuran huruf besar/kecil, angka, dan simbol</li>
+      <li>Rate limiting pada login endpoint — maksimal 5 percobaan per menit</li>
+      <li>Two-Factor Authentication (2FA) untuk akun admin</li>
+      <li>Password reset via email dengan token yang expired dalam 1 jam</li>
+      <li>Jangan pernah log atau tampilkan password dalam bentuk apapun</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       12 PROYEK BERTAHAP
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="proyek">
+    <div class="section-eyebrow" style="color:var(--yellow)">Portfolio Builder</div>
+    <h2 class="section-title">12 Proyek Bertahap</h2>
+    <p class="section-sub">Bangun proyek secara berurutan — setiap proyek mempersiapkan kamu untuk proyek berikutnya.</p>
+
+    <div class="projects-grid">
+      <div class="project-card reveal" style="--c:var(--orange)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--orange)"></div>
+        <div class="project-num" style="color:var(--orange)">01</div>
+        <div class="project-title">Landing Page Responsif</div>
+        <div class="project-stack">HTML + CSS</div>
+        <div class="project-desc">Struktur halaman, Flexbox/Grid, media query, animasi CSS dasar</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--purple)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--purple)"></div>
+        <div class="project-num" style="color:var(--purple)">02</div>
+        <div class="project-title">Portfolio Pribadi</div>
+        <div class="project-stack">HTML + CSS + JS</div>
+        <div class="project-desc">Navigasi smooth scroll, dark mode toggle, animasi scroll</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--yellow)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--yellow)"></div>
+        <div class="project-num" style="color:var(--yellow)">03</div>
+        <div class="project-title">To-Do App</div>
+        <div class="project-stack">JavaScript Murni</div>
+        <div class="project-desc">DOM manipulation, localStorage, CRUD, filter & search tanpa framework</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--cyan)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--cyan)"></div>
+        <div class="project-num" style="color:var(--cyan)">04</div>
+        <div class="project-title">Dashboard Admin</div>
+        <div class="project-stack">React</div>
+        <div class="project-desc">React Router, komponen reusable, fetch data API publik, UI state</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--green)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)"></div>
+        <div class="project-num" style="color:var(--green)">05</div>
+        <div class="project-title">Sistem Login</div>
+        <div class="project-stack">React + Laravel API</div>
+        <div class="project-desc">Auth flow, Sanctum token, protected route, token refresh, logout</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--teal)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal)"></div>
+        <div class="project-num" style="color:var(--teal)">06</div>
+        <div class="project-title">CRUD Produk</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Full CRUD, upload gambar, pagination, validasi, search & filter</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--blue)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)"></div>
+        <div class="project-num" style="color:var(--blue)">07</div>
+        <div class="project-title">Sistem Inventori</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Multi-kategori, stock tracking, laporan, role user, notifikasi stok</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--orange)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--orange)"></div>
+        <div class="project-num" style="color:var(--orange)">08</div>
+        <div class="project-title">Aplikasi Kasir</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Cart, transaksi, struk, laporan harian, shift karyawan</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--pink)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--pink)"></div>
+        <div class="project-num" style="color:var(--pink)">09</div>
+        <div class="project-title">Manajemen Kos</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Kamar, penghuni, pembayaran bulanan, notifikasi, WhatsApp API</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--violet)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--violet)"></div>
+        <div class="project-num" style="color:var(--violet)">10</div>
+        <div class="project-title">Marketplace Sederhana</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Multi-seller, listing produk, order, cart, payment gateway</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--indigo)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--indigo)"></div>
+        <div class="project-num" style="color:var(--indigo)">11</div>
+        <div class="project-title">Sistem Booking</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Kalender, slot waktu, konfirmasi, reminder email, reschedule</div>
+      </div>
+      <div class="project-card reveal" style="--c:var(--magenta)">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--magenta)"></div>
+        <div class="project-num" style="color:var(--magenta)">12</div>
+        <div class="project-title">ERP Sederhana</div>
+        <div class="project-stack">React + Laravel</div>
+        <div class="project-desc">Modul: HR, Stok, Keuangan, Laporan, Multi-tenant, Role</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SKILL TAMBAHAN
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="skills">
+    <div class="section-eyebrow" style="color:var(--cyan)">Level Up</div>
+    <h2 class="section-title">Skill Tambahan yang Sangat Berguna</h2>
+    <p class="section-sub">Tidak harus dipelajari sekaligus — tambahkan saat sudah nyaman dengan stack utama.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--cyan)">Tailwind CSS</div><div class="skill-desc">Framework CSS utility-first. Produktivitas tinggi, konsisten, tidak perlu tulis CSS dari nol. Sangat populer di ekosistem React & Laravel.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--blue)">TypeScript</div><div class="skill-desc">JavaScript dengan type system. Wajib untuk proyek besar — catch error saat development, bukan saat production.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--purple)">Shadcn UI / Material UI</div><div class="skill-desc">Komponen UI siap pakai untuk React. Hemat waktu desain, tinggal customize warna dan style.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--teal)">Docker</div><div class="skill-desc">Containerisasi aplikasi. Environment sama di dev dan production. Mudah deploy ke mana saja tanpa "works on my machine".</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--red)">Redis</div><div class="skill-desc">In-memory cache & queue. Percepat response API, session storage, real-time pub/sub dengan Laravel Broadcasting.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--yellow)">WebSocket</div><div class="skill-desc">Real-time communication — chat, notifikasi live, collaborative editing, live dashboard.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--green)">CI/CD</div><div class="skill-desc">GitHub Actions / GitLab CI — auto test, lint, dan deploy saat push ke main. Developer modern harus bisa ini.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--orange)">Cloud Basics</div><div class="skill-desc">AWS / GCP / DigitalOcean — S3 untuk file storage, managed DB, CDN, auto-scaling saat traffic tinggi.</div></div>
+      <div class="skill-card reveal"><div class="skill-name" style="color:var(--pink)">OpenAPI / Swagger</div><div class="skill-desc">Dokumentasi API yang bisa dicoba langsung dari browser. Wajib untuk tim yang React & Laravel-nya developer berbeda.</div></div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-quote">"Jangan kejar semua sekaligus. Kuasai satu per satu, bangun proyek nyata, dan terus konsisten."</div>
+    <div class="footer-sub" style="margin-top:8px">Selamat belajar! 🚀 · HTML · CSS · JavaScript · React · Laravel</div>
+  </footer>
+
+</main>
+
+<script>
+// ── Scroll progress ─────────────────────────────────────────────
+const fill = document.getElementById('progressFill');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  fill.style.width = pct + '%';
+}, { passive: true });
+
+// ── Active nav link ─────────────────────────────────────────────
+const navLinks = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('section[id]');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ── Reveal on scroll ────────────────────────────────────────────
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.07 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── Language toggle ────────────────────────
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('.lang-id').forEach(el => {
+      el.style.display = lang === 'id' ? '' : 'none';
+    });
+    document.querySelectorAll('.lang-en').forEach(el => {
+      el.style.display = lang === 'en' ? '' : 'none';
+    });
+    document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    localStorage.setItem('roadmap-lang', lang);
+  }
+
+  // Restore language preference
+  const savedLang = localStorage.getItem('roadmap-lang') || 'id';
+  setLang(savedLang);
+
+
+  // ── Hamburger / sidebar toggle ─────────────
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const burger  = document.getElementById('hamburger');
+    const isOpen  = sidebar.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    overlay.classList.toggle('visible', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+
+  // Close sidebar when a nav link is clicked (mobile)
+  document.querySelectorAll('.nav-item').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) closeSidebar();
+    });
+  });
+
+</script>
+</body>
+</html>
